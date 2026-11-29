@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
-import { Bell, ClipboardList, LogOut, Package } from 'lucide-react';
+import { Bell, ClipboardList, LogOut, Package, Truck, BarChart3, X } from 'lucide-react';
 import { useAdminSession } from '@/lib/api/adminTokenStore';
 import { adminLogout } from '@/lib/api/adminClient';
 import { listAdminOrders } from '@/lib/api/adminOrders';
@@ -15,13 +15,22 @@ import { startAlert, stopAlert } from '@/lib/admin/alertTone';
 const NAV_ITEMS = [
   { href: '/shop/admin', label: 'Orders', icon: ClipboardList },
   { href: '/shop/admin/products', label: 'Products & Stock', icon: Package },
+  { href: '/shop/admin/delivery', label: 'Delivery', icon: Truck },
+  { href: '/shop/admin/analytics', label: 'Analytics', icon: BarChart3 },
 ];
+
+interface ReviewToast {
+  id: string;
+  productId: string;
+  categorySlug: string;
+}
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const session = useAdminSession();
   const ringing = useRingingIds();
+  const [reviewToasts, setReviewToasts] = useState<ReviewToast[]>([]);
   const isLoginPage = pathname === '/shop/admin/login';
 
   // Guard: bounce to login when signed out (and never redirect away from the login page itself).
@@ -51,13 +60,22 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
     const handleNewOrder = (order: { id: string }) => addRinging(order.id);
     const handleAcknowledged = ({ orderId }: { orderId: string }) => removeRinging(orderId);
+    const handleNeedsReview = (item: { productId: string; categorySlug: string }) => {
+      const toastId = `${item.productId}-${Date.now()}`;
+      setReviewToasts((prev) => [...prev, { id: toastId, ...item }]);
+      setTimeout(() => {
+        setReviewToasts((prev) => prev.filter((t) => t.id !== toastId));
+      }, 10_000);
+    };
     socket.on('order:new', handleNewOrder);
     socket.on('order:acknowledged', handleAcknowledged);
+    socket.on('stock:needs_review', handleNeedsReview);
 
     return () => {
       cancelled = true;
       socket.off('order:new', handleNewOrder);
       socket.off('order:acknowledged', handleAcknowledged);
+      socket.off('stock:needs_review', handleNeedsReview);
     };
   }, [isLoginPage, session]);
 
@@ -189,6 +207,40 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
         <main className="flex-1 p-4 sm:p-6 overflow-y-auto">{children}</main>
       </div>
+
+      {/* Stock-escalation toasts: a temporary_hold item's reopen window passed unattended */}
+      {reviewToasts.length > 0 && (
+        <div className="fixed bottom-4 right-4 z-50 space-y-2 w-80 max-w-[calc(100vw-2rem)]">
+          {reviewToasts.map((toast) => (
+            <div
+              key={toast.id}
+              className="bg-white rounded-xl shadow-lg border border-amber-200 p-3.5 flex items-start gap-3 animate-in slide-in-from-right-2"
+            >
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-bold text-amber-700">Needs review</p>
+                <p className="text-xs text-gray-600 mt-0.5">
+                  <span className="font-mono">{toast.productId}</span> ({toast.categorySlug}) is still out of
+                  stock past its hold window.
+                </p>
+                <Link
+                  href="/shop/admin/products"
+                  className="text-[11px] font-bold text-[#fe0000] hover:underline mt-1 inline-block"
+                  onClick={() => setReviewToasts((prev) => prev.filter((t) => t.id !== toast.id))}
+                >
+                  Review now
+                </Link>
+              </div>
+              <button
+                onClick={() => setReviewToasts((prev) => prev.filter((t) => t.id !== toast.id))}
+                className="p-0.5 text-gray-400 hover:text-gray-600 shrink-0"
+                aria-label="Dismiss"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
