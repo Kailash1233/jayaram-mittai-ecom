@@ -66,3 +66,9 @@ export async function logout(): Promise<void> {
 }
 
 export const refreshSession = refreshSessionInternal;
+
+/** Permanently deletes the signed-in customer's account. Past orders are kept for business records. */
+export async function deleteAccount(): Promise<void> {
+  await apiFetch('/api/auth/account', { method: 'DELETE' });
+  setSession(null);
+}

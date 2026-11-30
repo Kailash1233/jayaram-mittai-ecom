@@ -88,4 +88,14 @@ export async function adminFetch<T>(path: string, options: AdminFetchOptions = {
   }
 }
 
+export async function changeAdminPassword(
+  currentPassword: string,
+  newPassword: string,
+): Promise<{ message: string }> {
+  return adminFetch<{ message: string }>('/admin/auth/password', {
+    method: 'PATCH',
+    body: JSON.stringify({ currentPassword, newPassword }),
+  });
+}
+
 export { ApiError };
