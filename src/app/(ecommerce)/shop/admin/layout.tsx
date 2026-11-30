@@ -4,9 +4,10 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
-import { Bell, ClipboardList, LogOut, Package, Truck, BarChart3, X } from 'lucide-react';
+import { Bell, ClipboardList, LogOut, Package, Truck, BarChart3, X, KeyRound } from 'lucide-react';
 import { useAdminSession } from '@/lib/api/adminTokenStore';
 import { adminLogout } from '@/lib/api/adminClient';
+import { ChangePasswordModal } from '@/components/admin/ChangePasswordModal';
 import { listAdminOrders } from '@/lib/api/adminOrders';
 import { connectAdminRealtime, disconnectAdminRealtime, isRealtimeConfigured } from '@/lib/api/adminRealtime';
 import { addRinging, removeRinging, setRingingIds, useRingingIds } from '@/lib/admin/ringingStore';
@@ -31,6 +32,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const session = useAdminSession();
   const ringing = useRingingIds();
   const [reviewToasts, setReviewToasts] = useState<ReviewToast[]>([]);
+  const [isChangePasswordOpen, setIsChangePasswordOpen] = useState(false);
   const isLoginPage = pathname === '/shop/admin/login';
 
   // Guard: bounce to login when signed out (and never redirect away from the login page itself).
@@ -174,6 +176,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <p className="text-[10px] text-gray-400 uppercase tracking-wide mt-0.5">{session.user.role}</p>
             </div>
             <button
+              onClick={() => setIsChangePasswordOpen(true)}
+              className="p-2 rounded-full hover:bg-gray-100 text-gray-500"
+              aria-label="Change password"
+              title="Change password"
+            >
+              <KeyRound className="w-4 h-4" />
+            </button>
+            <button
               onClick={async () => {
                 await adminLogout();
                 router.replace('/shop/admin/login');
@@ -241,6 +251,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           ))}
         </div>
       )}
+
+      <ChangePasswordModal
+        open={isChangePasswordOpen}
+        onClose={() => setIsChangePasswordOpen(false)}
+        onChanged={async () => {
+          setIsChangePasswordOpen(false);
+          await adminLogout();
+          router.replace('/shop/admin/login');
+        }}
+      />
     </div>
   );
 }

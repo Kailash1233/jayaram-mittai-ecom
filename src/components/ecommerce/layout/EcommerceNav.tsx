@@ -10,7 +10,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShoppingBag, Search, Sun, Moon, Phone, X, User, LogOut, Bike, ChevronDown } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { ShoppingBag, Search, Sun, Moon, Phone, X, User, LogOut, Bike, ChevronDown, Trash2 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 
@@ -43,7 +44,8 @@ export function EcommerceNav({
   onOpenAuth,
 }: EcommerceNavProps) {
   const { itemCount, openDrawer } = useCart();
-  const { isAuthenticated, session, logout } = useAuth();
+  const { isAuthenticated, session, logout, deleteAccount } = useAuth();
+  const router = useRouter();
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -241,6 +243,24 @@ export function EcommerceNav({
                   >
                     <LogOut className="w-3.5 h-3.5 text-[#fe0000]" />
                     <span>Sign Out</span>
+                  </button>
+                  <button
+                    onClick={async () => {
+                      setIsProfileMenuOpen(false);
+                      if (
+                        !confirm(
+                          'Delete your account permanently? This cannot be undone. Your past orders are kept for our records, but you will need to sign up again to order in future.',
+                        )
+                      ) {
+                        return;
+                      }
+                      await deleteAccount();
+                      router.push('/shop');
+                    }}
+                    className="w-full flex items-center gap-2 px-4 py-3 text-xs font-bold text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-red-600 transition-colors border-t border-gray-100 dark:border-gray-800"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Delete Account</span>
                   </button>
                 </div>
               )}
