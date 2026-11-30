@@ -24,10 +24,22 @@ export async function requestOtp(phone: string): Promise<void> {
   });
 }
 
-export async function verifyOtp(phone: string, token: string): Promise<ShopApiAuthSessionResponse> {
+/** Which data-use notice text the customer saw at sign-in — bump this if the copy changes materially. */
+export const CONSENT_VERSION = 'jm-consent-v1';
+
+export async function verifyOtp(
+  phone: string,
+  token: string,
+  marketingConsent: boolean = false,
+): Promise<ShopApiAuthSessionResponse> {
   const data = await apiFetch<ShopApiAuthSessionResponse>('/api/auth/otp/verify', {
     method: 'POST',
-    body: JSON.stringify({ phone: toE164(phone), token }),
+    body: JSON.stringify({
+      phone: toE164(phone),
+      token,
+      marketingConsent,
+      consentVersion: CONSENT_VERSION,
+    }),
     auth: false,
   });
 

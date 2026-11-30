@@ -45,7 +45,7 @@ export function ProductGrid({ products, isLoading = false, onClearFilter, onAdd 
         <div className="w-16 h-16 rounded-full bg-[#fff0f0] dark:bg-red-950/40 mx-auto flex items-center justify-center text-[#fe0000]">
           <SearchX className="w-8 h-8" />
         </div>
-        <h3 className="font-serif font-bold text-xl text-gray-900 dark:text-gray-100">
+        <h3 className="font-bold text-xl text-gray-900 dark:text-gray-100">
           No specialties found
         </h3>
         <p className="text-xs text-gray-500 dark:text-gray-400">

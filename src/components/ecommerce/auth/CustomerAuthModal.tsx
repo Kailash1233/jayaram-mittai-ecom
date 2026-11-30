@@ -33,6 +33,9 @@ export function CustomerAuthModal({ isOpen, onClose }: CustomerAuthModalProps) {
   const [step, setStep] = useState<'phone' | 'otp'>('phone');
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
+  // Genuinely optional, unchecked by default — separate from the
+  // non-negotiable data-use notice shown as plain text below it.
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -46,6 +49,7 @@ export function CustomerAuthModal({ isOpen, onClose }: CustomerAuthModalProps) {
         setStep('phone');
         setPhone('');
         setOtp('');
+        setMarketingConsent(false);
         setError(null);
         setIsSuccess(false);
       }, 200);
@@ -123,7 +127,7 @@ export function CustomerAuthModal({ isOpen, onClose }: CustomerAuthModalProps) {
 
     setIsSubmitting(true);
     try {
-      await verifyOtp(cleanPhone, otp);
+      await verifyOtp(cleanPhone, otp, marketingConsent);
       setIsSuccess(true);
       setTimeout(() => {
         setIsSuccess(false);
@@ -165,7 +169,7 @@ export function CustomerAuthModal({ isOpen, onClose }: CustomerAuthModalProps) {
             </div>
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-white/70 mb-2">Jayaram Mittai</p>
-              <h2 className="font-serif font-extrabold text-3xl leading-tight mb-3">
+              <h2 className="font-extrabold text-3xl leading-tight mb-3">
                 Fresh sweets, delivered to your door
               </h2>
               <p className="text-sm text-white/80 leading-relaxed">
@@ -293,6 +297,30 @@ export function CustomerAuthModal({ isOpen, onClose }: CustomerAuthModalProps) {
                 >
                   {isSubmitting ? 'Verifying...' : 'Verify & Sign In'}
                 </button>
+
+                {/* Non-negotiable data-use notice — plain text, not a checkbox: using
+                    the service at all requires it. The marketing tick below is the
+                    only genuinely optional part, unchecked by default. */}
+                <p className="text-[10px] text-gray-400 leading-relaxed">
+                  We'll use your mobile number to verify your identity and send order
+                  updates. See our{' '}
+                  <Link href="/shop/privacy" target="_blank" className="font-semibold text-gray-600 dark:text-gray-300 hover:text-[#fe0000] underline underline-offset-2">
+                    Privacy Policy
+                  </Link>{' '}
+                  for details — we never sell or share it.
+                </p>
+                <label className="flex items-start gap-2 text-[11px] text-gray-500 dark:text-gray-400">
+                  <input
+                    type="checkbox"
+                    checked={marketingConsent}
+                    onChange={(e) => setMarketingConsent(e.target.checked)}
+                    className="mt-0.5 w-3.5 h-3.5 shrink-0 accent-[#fe0000]"
+                  />
+                  <span>
+                    Also send me offers and discounts on WhatsApp/SMS (optional — you can
+                    opt out anytime).
+                  </span>
+                </label>
 
                 <div className="flex items-center justify-between text-xs pt-1">
                   <button

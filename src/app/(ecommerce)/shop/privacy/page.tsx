@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
         <ArrowLeft className="w-3.5 h-3.5" /> Back to Menu
       </Link>
 
-      <h1 className="font-serif font-extrabold text-2xl sm:text-3xl text-gray-900 dark:text-white mb-2">Privacy Policy</h1>
+      <h1 className="font-extrabold text-2xl sm:text-3xl text-gray-900 dark:text-white mb-2">Privacy Policy</h1>
       <p className="text-xs text-gray-400 mb-8">Last updated: {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
 
       <div className="prose prose-sm max-w-none text-sm text-gray-700 dark:text-gray-300 space-y-6 leading-relaxed">

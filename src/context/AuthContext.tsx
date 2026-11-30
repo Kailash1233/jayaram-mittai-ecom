@@ -15,7 +15,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isReady: boolean;
   requestOtp: (phone: string) => Promise<void>;
-  verifyOtp: (phone: string, token: string) => Promise<void>;
+  verifyOtp: (phone: string, token: string, marketingConsent?: boolean) => Promise<void>;
   logout: () => Promise<void>;
   /** Shared sign-in modal, open from anywhere (nav, checkout gate, ...). */
   isAuthModalOpen: boolean;
@@ -40,8 +40,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await apiRequestOtp(phone);
   }, []);
 
-  const verifyOtp = useCallback(async (phone: string, token: string) => {
-    await apiVerifyOtp(phone, token);
+  const verifyOtp = useCallback(async (phone: string, token: string, marketingConsent?: boolean) => {
+    await apiVerifyOtp(phone, token, marketingConsent);
   }, []);
 
   const logout = useCallback(async () => {

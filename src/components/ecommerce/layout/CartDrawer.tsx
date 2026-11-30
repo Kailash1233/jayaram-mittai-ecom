@@ -49,7 +49,7 @@ export function CartDrawer() {
           <div className="bg-[#fe0000] text-white px-6 py-4 flex items-center justify-between shadow-sm">
             <div className="flex items-center gap-2">
               <ShoppingBag className="w-5 h-5 text-white" />
-              <h2 className="font-serif font-bold text-lg text-white">Your Cart</h2>
+              <h2 className="font-bold text-lg text-white">Your Cart</h2>
               <span className="text-xs bg-white/20 text-white font-bold px-2 py-0.5 rounded-full">
                 {items.length} {items.length === 1 ? 'item' : 'items'}
               </span>
@@ -112,7 +112,7 @@ export function CartDrawer() {
                 <div className="w-16 h-16 rounded-full bg-[#fff0f0] dark:bg-[#25252d] flex items-center justify-center mb-3">
                   <ShoppingBag className="w-8 h-8 text-[#fe0000]" />
                 </div>
-                <h3 className="font-serif font-bold text-lg text-gray-800 dark:text-gray-200 mb-1">
+                <h3 className="font-bold text-lg text-gray-800 dark:text-gray-200 mb-1">
                   Your cart is empty
                 </h3>
                 <p className="text-xs text-gray-500 max-w-xs mb-6">
@@ -145,7 +145,7 @@ export function CartDrawer() {
 
                     {/* Item Info */}
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-serif font-bold text-sm text-gray-900 dark:text-gray-100 truncate">
+                      <h4 className="font-bold text-sm text-gray-900 dark:text-gray-100 truncate">
                         {product.name}
                       </h4>
                       <p className="text-xs text-gray-500 dark:text-gray-400">

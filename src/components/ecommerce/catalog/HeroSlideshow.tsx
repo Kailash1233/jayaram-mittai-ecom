@@ -238,7 +238,7 @@ export function HeroSlideshow({ onOpenBookMenu, onSelectCategory }: HeroSlidesho
                   </div>
 
                   {/* Title */}
-                  <h1 className="font-serif font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.05] tracking-tight drop-shadow-lg">
+                  <h1 className="font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.05] tracking-tight drop-shadow-lg">
                     {slide.title}
                   </h1>
 
@@ -271,7 +271,7 @@ export function HeroSlideshow({ onOpenBookMenu, onSelectCategory }: HeroSlidesho
                   <div className="flex items-center gap-8 pt-4 border-t border-white/20">
                     {slide.stats.map((stat, sIdx) => (
                       <div key={sIdx}>
-                        <strong className="block font-serif font-bold text-xl sm:text-2xl text-white leading-none">
+                        <strong className="block font-bold text-xl sm:text-2xl text-white leading-none">
                           {stat.strong}
                         </strong>
                         <span className="text-xs text-gray-300 font-sans tracking-wide uppercase">

@@ -43,40 +43,45 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
 
   return (
     <div className="group relative flex flex-col rounded-2xl bg-white dark:bg-[#1e1e24] border border-gray-100 dark:border-[#2e2e38] overflow-hidden hover:shadow-md hover:border-gray-200 dark:hover:border-red-900/50 transition-all duration-200">
-      {/* Image + floating Add button share this positioning context. The button is a
-          SIBLING of the Link (not nested inside it) so it's never an <a><button> pair. */}
-      <div className="relative w-full aspect-square bg-[#f9f4ec] dark:bg-[#25252d] overflow-hidden">
-        <Link href={`/shop/product/${product.id}`} className="block w-full h-full">
-          <Image
-            src={imgSrc}
-            alt={product.name}
-            fill
-            className={`object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
-              !availability.isAvailable ? 'grayscale opacity-70' : ''
-            }`}
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            onError={() =>
-              setImgSrc('/images/food/Rasamalai_plated_on_white_dish_202608251905.jpeg')
-            }
-          />
+      {/* Image + floating Add button share this positioning context, but only the
+          image itself is clipped (inset-0 overflow-hidden below) — the button is
+          a SIBLING of that clipping div (and of the Link, so it's never an
+          <a><button> pair), so its bottom half isn't cut off by the image's own
+          overflow-hidden when it overlaps the image/content boundary. */}
+      <div className="relative w-full aspect-square bg-[#f9f4ec] dark:bg-[#25252d]">
+        <div className="absolute inset-0 overflow-hidden">
+          <Link href={`/shop/product/${product.id}`} className="block w-full h-full">
+            <Image
+              src={imgSrc}
+              alt={product.name}
+              fill
+              className={`object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+                !availability.isAvailable ? 'grayscale opacity-70' : ''
+              }`}
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              onError={() =>
+                setImgSrc('/images/food/Rasamalai_plated_on_white_dish_202608251905.jpeg')
+              }
+            />
 
-          {availability.isAvailable && (
-            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-wide">
-              {tagBadge}
-            </span>
-          )}
+            {availability.isAvailable && (
+              <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-wide">
+                {tagBadge}
+              </span>
+            )}
 
-          {!availability.isAvailable && (
-            <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-3 text-center">
-              <div className="bg-white/95 dark:bg-gray-900/95 px-3 py-1.5 rounded-xl shadow-lg border border-red-200">
-                <span className="text-[11px] font-bold text-[#fe0000] flex items-center justify-center gap-1">
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                  {availability.customMessage || 'Unavailable'}
-                </span>
+            {!availability.isAvailable && (
+              <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-3 text-center">
+                <div className="bg-white/95 dark:bg-gray-900/95 px-3 py-1.5 rounded-xl shadow-lg border border-red-200">
+                  <span className="text-[11px] font-bold text-[#fe0000] flex items-center justify-center gap-1">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    {availability.customMessage || 'Unavailable'}
+                  </span>
+                </div>
               </div>
-            </div>
-          )}
-        </Link>
+            )}
+          </Link>
+        </div>
 
         {/* Floating Add button / stepper, overlapping the image's bottom-right corner */}
         {availability.isAvailable && quantity === 0 && (
@@ -113,13 +118,18 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
       </div>
 
       {/* Card Content */}
-      <Link href={`/shop/product/${product.id}`} className="block px-3 pt-4 pb-3">
+      <Link href={`/shop/product/${product.id}`} className="block px-3 pt-3 pb-3">
         <h3 className="font-bold text-sm text-gray-900 dark:text-gray-100 line-clamp-1 group-hover:text-[#fe0000] transition-colors">
           {product.name}
         </h3>
         <p className="text-[11px] text-gray-400 dark:text-gray-500 line-clamp-1 mt-0.5">
           {product.unit || 'Pack'}
         </p>
+        {product.description && (
+          <p className="text-[11px] text-gray-500 dark:text-gray-400 line-clamp-2 mt-1 leading-snug">
+            {product.description}
+          </p>
+        )}
         <div className="flex items-baseline gap-1 mt-1.5">
           <span className="text-sm font-extrabold text-gray-900 dark:text-white">₹{product.price}</span>
         </div>
