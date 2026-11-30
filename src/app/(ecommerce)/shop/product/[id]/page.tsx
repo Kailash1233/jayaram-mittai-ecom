@@ -63,7 +63,7 @@ export default function ProductDetailPage() {
 
   if (product === undefined) {
     return (
-      <div className="min-h-screen pt-[96px] md:pt-[104px] flex items-center justify-center text-sm text-gray-400">
+      <div className="min-h-screen flex items-center justify-center text-sm text-gray-400" style={{ paddingTop: 'var(--nav-height)' }}>
         Loading…
       </div>
     );
@@ -71,8 +71,8 @@ export default function ProductDetailPage() {
 
   if (product === null) {
     return (
-      <div className="min-h-screen pt-[96px] md:pt-[104px] flex flex-col items-center justify-center gap-4 text-center px-4">
-        <h1 className="font-serif font-bold text-2xl text-gray-900 dark:text-white">Item not found</h1>
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 text-center px-4" style={{ paddingTop: 'var(--nav-height)' }}>
+        <h1 className="font-bold text-2xl text-gray-900 dark:text-white">Item not found</h1>
         <p className="text-sm text-gray-500">This item may have been removed from the menu.</p>
         <Link href="/shop" className="px-5 py-2.5 rounded-full bg-[#fe0000] text-white text-sm font-bold">
           Back to Menu
@@ -86,7 +86,7 @@ export default function ProductDetailPage() {
   const quantity = cartItem ? cartItem.quantity : 0;
 
   return (
-    <div className="min-h-screen pt-[96px] md:pt-[104px] pb-16">
+    <div className="min-h-screen pb-16" style={{ paddingTop: 'var(--nav-height)' }}>
       <EcommerceNav onOpenAuth={openAuthModal} />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
@@ -129,7 +129,7 @@ export default function ProductDetailPage() {
                 {categoryName}
               </Link>
             )}
-            <h1 className="font-serif font-extrabold text-2xl sm:text-3xl text-gray-900 dark:text-white">
+            <h1 className="font-extrabold text-2xl sm:text-3xl text-gray-900 dark:text-white">
               {product.name}
             </h1>
             <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mt-3">
@@ -183,7 +183,7 @@ export default function ProductDetailPage() {
 
         {related.length > 0 && (
           <section className="mt-14">
-            <h2 className="font-serif font-extrabold text-xl sm:text-2xl text-gray-900 dark:text-white mb-2 border-b border-[#e8e4da] dark:border-[#2e2e38] pb-3">
+            <h2 className="font-extrabold text-xl sm:text-2xl text-gray-900 dark:text-white mb-2 border-b border-[#e8e4da] dark:border-[#2e2e38] pb-3">
               More from {categoryName ?? 'this category'}
             </h2>
             <ProductGrid products={related} />
@@ -192,7 +192,7 @@ export default function ProductDetailPage() {
 
         {others.length > 0 && (
           <section className="mt-10">
-            <h2 className="font-serif font-extrabold text-xl sm:text-2xl text-gray-900 dark:text-white mb-2 border-b border-[#e8e4da] dark:border-[#2e2e38] pb-3">
+            <h2 className="font-extrabold text-xl sm:text-2xl text-gray-900 dark:text-white mb-2 border-b border-[#e8e4da] dark:border-[#2e2e38] pb-3">
               You might also like
             </h2>
             <ProductGrid products={others} />

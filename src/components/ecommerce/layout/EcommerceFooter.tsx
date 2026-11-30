@@ -64,7 +64,7 @@ export function EcommerceFooter() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-serif font-bold text-base mb-4 text-white">Shop by Category</h4>
+            <h4 className="font-bold text-base mb-4 text-white">Shop by Category</h4>
             <ul className="space-y-2.5 text-xs text-[#ffe6e6]">
               {(categories.length > 0 ? categories.map((c) => c.name) : FALLBACK_CATEGORIES).map((name) => (
                 <li key={name}>
@@ -78,7 +78,7 @@ export function EcommerceFooter() {
 
           {/* Delivery & Outlets */}
           <div>
-            <h4 className="font-serif font-bold text-base mb-4 text-white">Areas We Deliver To</h4>
+            <h4 className="font-bold text-base mb-4 text-white">Areas We Deliver To</h4>
             <ul className="space-y-2.5 text-xs text-[#ffe6e6]">
               {zones.length > 0 ? (
                 zones.map((zone) => (
@@ -106,7 +106,7 @@ export function EcommerceFooter() {
 
           {/* Customer Support & Safety */}
           <div>
-            <h4 className="font-serif font-bold text-base mb-4 text-white">Order Assistance</h4>
+            <h4 className="font-bold text-base mb-4 text-white">Order Assistance</h4>
             <div className="space-y-3 text-xs text-[#ffe6e6]">
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#ffe6e6]" />

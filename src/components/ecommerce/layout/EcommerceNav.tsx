@@ -7,7 +7,7 @@
 // strip — that's what was making the desktop nav feel crowded and "clumsy".
 // =============================================================================
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ShoppingBag, Search, Sun, Moon, Phone, X, User, LogOut, Bike, ChevronDown } from 'lucide-react';
@@ -50,6 +50,7 @@ export function EcommerceNav({
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [isZomatoMenuOpen, setIsZomatoMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const isDark = document.documentElement.classList.contains('dark');
@@ -61,6 +62,24 @@ export function EcommerceNav({
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Page content reads this to reserve exactly as much top space as the
+  // nav actually takes up — the nav's height changes (the "Since 1978"
+  // banner collapses on scroll, the links row only exists on desktop),
+  // so a hardcoded padding value on every page drifts out of sync and
+  // content ends up rendered underneath the nav. Measuring it here once
+  // and publishing it as a CSS variable fixes that for every page at once.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const setVar = () => {
+      document.documentElement.style.setProperty('--nav-height', `${el.offsetHeight}px`);
+    };
+    setVar();
+    const observer = new ResizeObserver(setVar);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isScrolled, isMobileSearchOpen]);
 
   const toggleTheme = () => {
     const root = document.documentElement;
@@ -75,6 +94,7 @@ export function EcommerceNav({
 
   return (
     <header
+      ref={headerRef}
       className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
         isScrolled
           ? 'bg-[#fe0000]/90 backdrop-blur-xl shadow-lg'

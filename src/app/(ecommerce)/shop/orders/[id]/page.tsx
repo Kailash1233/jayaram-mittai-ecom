@@ -74,7 +74,7 @@ export default function OrderTrackingPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-4">
         <AlertCircle className="w-10 h-10 text-[#fe0000] mx-auto" />
-        <h2 className="font-serif font-bold text-2xl">We couldn't find that order</h2>
+        <h2 className="font-bold text-2xl">We couldn't find that order</h2>
         <p className="text-sm text-gray-500">It may belong to a different account, or the link is incorrect.</p>
         <Link
           href="/shop"
@@ -117,7 +117,7 @@ export default function OrderTrackingPage() {
         <span className="inline-block px-3 py-1 rounded-full bg-[#ffe6e6] dark:bg-red-950/40 text-[#fe0000] text-xs font-extrabold uppercase tracking-wider">
           {isCancelled ? 'Order Cancelled' : isUnpaid ? 'Payment Pending' : 'Order Confirmed'}
         </span>
-        <h1 className="font-serif font-extrabold text-2xl sm:text-4xl text-gray-900 dark:text-white">
+        <h1 className="font-extrabold text-2xl sm:text-4xl text-gray-900 dark:text-white">
           {isUnpaid && !isCancelled ? 'Complete your payment' : 'Thank you for choosing Jayaram Mittai!'}
         </h1>
         <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 max-w-lg mx-auto">
@@ -142,7 +142,7 @@ export default function OrderTrackingPage() {
       {/* Visual 5-Step Order Timeline */}
       {!isCancelled && (
         <div className="bg-[#fffdfa] dark:bg-[#1e1e24] p-6 sm:p-8 rounded-3xl border border-[#e8e4da] dark:border-[#2e2e38] shadow-sm space-y-6">
-          <h3 className="font-serif font-bold text-lg text-gray-900 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3">
+          <h3 className="font-bold text-lg text-gray-900 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3">
             Live Status Timeline
           </h3>
 
@@ -181,7 +181,7 @@ export default function OrderTrackingPage() {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
         {/* Items Breakdown */}
         <div className="md:col-span-7 bg-[#fffdfa] dark:bg-[#1e1e24] p-6 sm:p-7 rounded-3xl border border-[#e8e4da] dark:border-[#2e2e38] shadow-sm space-y-4">
-          <h3 className="font-serif font-bold text-base text-gray-900 dark:text-white flex items-center gap-2 border-b border-gray-100 dark:border-gray-800 pb-3">
+          <h3 className="font-bold text-base text-gray-900 dark:text-white flex items-center gap-2 border-b border-gray-100 dark:border-gray-800 pb-3">
             <ShoppingBag className="w-4 h-4 text-[#fe0000]" />
             <span>Itemized Receipt</span>
           </h3>
@@ -227,7 +227,7 @@ export default function OrderTrackingPage() {
         {/* Customer & Address Details */}
         <div className="md:col-span-5 space-y-6">
           <div className="bg-[#fffdfa] dark:bg-[#1e1e24] p-6 sm:p-7 rounded-3xl border border-[#e8e4da] dark:border-[#2e2e38] shadow-sm space-y-4">
-            <h3 className="font-serif font-bold text-base text-gray-900 dark:text-white flex items-center gap-2 border-b border-gray-100 dark:border-gray-800 pb-3">
+            <h3 className="font-bold text-base text-gray-900 dark:text-white flex items-center gap-2 border-b border-gray-100 dark:border-gray-800 pb-3">
               <MapPin className="w-4 h-4 text-[#fe0000]" />
               <span>Delivery Address</span>
             </h3>

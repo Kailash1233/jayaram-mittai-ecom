@@ -237,7 +237,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#fe0000] bg-red-100 dark:bg-red-950/60 px-3 py-1 rounded-full inline-block">
               {special.badge}
             </span>
-            <h3 className="font-serif font-bold text-lg text-gray-900 dark:text-white leading-tight mt-1.5">
+            <h3 className="font-bold text-lg text-gray-900 dark:text-white leading-tight mt-1.5">
               {special.name}
             </h3>
           </div>
@@ -270,7 +270,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
     const leftData = spread.left as any;
     return (
       <div className="space-y-3">
-        <h4 className="font-serif font-bold text-sm sm:text-base text-[#fe0000] border-b-2 border-red-200 dark:border-red-950 pb-1 flex items-center justify-between">
+        <h4 className="font-bold text-sm sm:text-base text-[#fe0000] border-b-2 border-red-200 dark:border-red-950 pb-1 flex items-center justify-between">
           <span>{leftData.category}</span>
         </h4>
         <div className="space-y-2">
@@ -283,7 +283,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
                 <Image src={item.imageUrl} alt={item.name} fill className="object-cover" />
               </div>
               <div className="flex-1 min-w-0">
-                <h5 className="font-serif font-bold text-xs truncate text-gray-900 dark:text-gray-100">
+                <h5 className="font-bold text-xs truncate text-gray-900 dark:text-gray-100">
                   {item.name}
                 </h5>
                 <p className="text-[10px] text-gray-500 truncate">{item.desc}</p>
@@ -309,7 +309,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
       const index = spread.right as any;
       return (
         <div className="space-y-3">
-          <h4 className="font-serif font-bold text-sm sm:text-base text-[#fe0000] border-b-2 border-red-200 dark:border-red-950 pb-1">
+          <h4 className="font-bold text-sm sm:text-base text-[#fe0000] border-b-2 border-red-200 dark:border-red-950 pb-1">
             {index.title}
           </h4>
           <div className="space-y-2">
@@ -322,7 +322,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
                 <div className="flex items-center gap-2">
                   <span className="text-lg">{cat.icon}</span>
                   <div>
-                    <span className="font-serif font-bold text-xs text-gray-900 dark:text-gray-100 block">
+                    <span className="font-bold text-xs text-gray-900 dark:text-gray-100 block">
                       {cat.name}
                     </span>
                     <span className="text-[10px] text-gray-400 block line-clamp-1">
@@ -343,7 +343,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
     const rightData = spread.right as any;
     return (
       <div className="space-y-3">
-        <h4 className="font-serif font-bold text-sm sm:text-base text-[#fe0000] border-b-2 border-red-200 dark:border-red-950 pb-1 flex items-center justify-between">
+        <h4 className="font-bold text-sm sm:text-base text-[#fe0000] border-b-2 border-red-200 dark:border-red-950 pb-1 flex items-center justify-between">
           <span>{rightData.category}</span>
         </h4>
         <div className="space-y-2">
@@ -356,7 +356,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
                 <Image src={item.imageUrl} alt={item.name} fill className="object-cover" />
               </div>
               <div className="flex-1 min-w-0">
-                <h5 className="font-serif font-bold text-xs truncate text-gray-900 dark:text-gray-100">
+                <h5 className="font-bold text-xs truncate text-gray-900 dark:text-gray-100">
                   {item.name}
                 </h5>
                 <p className="text-[10px] text-gray-500 truncate">{item.desc}</p>
@@ -389,7 +389,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#fe0000] bg-red-100 dark:bg-red-950/60 px-3 py-1 rounded-full inline-block">
               {special.badge}
             </span>
-            <h3 className="font-serif font-bold text-lg text-gray-900 dark:text-white leading-tight mt-1.5">
+            <h3 className="font-bold text-lg text-gray-900 dark:text-white leading-tight mt-1.5">
               {special.name}
             </h3>
           </div>
@@ -423,7 +423,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
       const index = pageObj.data as any;
       return (
         <div className="space-y-3 p-1">
-          <h4 className="font-serif font-bold text-base text-[#fe0000] border-b-2 border-red-200 dark:border-red-950 pb-1">
+          <h4 className="font-bold text-base text-[#fe0000] border-b-2 border-red-200 dark:border-red-950 pb-1">
             {index.title}
           </h4>
           <div className="space-y-2">
@@ -436,7 +436,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
                 <div className="flex items-center gap-2.5">
                   <span className="text-xl">{cat.icon}</span>
                   <div>
-                    <span className="font-serif font-bold text-xs text-gray-900 dark:text-gray-100 block">
+                    <span className="font-bold text-xs text-gray-900 dark:text-gray-100 block">
                       {cat.name}
                     </span>
                     <span className="text-[10px] text-gray-400 block line-clamp-1">
@@ -457,7 +457,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
     const itemsData = pageObj.data as any;
     return (
       <div className="space-y-3 p-1">
-        <h4 className="font-serif font-bold text-base text-[#fe0000] border-b-2 border-red-200 dark:border-red-950 pb-1 flex items-center justify-between">
+        <h4 className="font-bold text-base text-[#fe0000] border-b-2 border-red-200 dark:border-red-950 pb-1 flex items-center justify-between">
           <span>{itemsData.category}</span>
         </h4>
         <div className="space-y-2.5">
@@ -470,7 +470,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
                 <Image src={item.imageUrl} alt={item.name} fill className="object-cover" />
               </div>
               <div className="flex-1 min-w-0">
-                <h5 className="font-serif font-bold text-xs truncate text-gray-900 dark:text-gray-100">
+                <h5 className="font-bold text-xs truncate text-gray-900 dark:text-gray-100">
                   {item.name}
                 </h5>
                 <p className="text-[10px] text-gray-500 line-clamp-1">{item.desc}</p>
@@ -505,7 +505,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
               <Image src="/logo.png" alt="Jayaram Mittai" width={28} height={28} className="object-contain" />
             </div>
             <div>
-              <h3 className="font-serif font-extrabold text-sm sm:text-base text-white">Menu Card</h3>
+              <h3 className="font-extrabold text-sm sm:text-base text-white">Menu Card</h3>
               <p className="text-[9px] sm:text-[10px] text-white/80 uppercase tracking-widest font-semibold">Since 1978</p>
             </div>
           </div>

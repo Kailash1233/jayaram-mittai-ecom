@@ -169,7 +169,7 @@ export function CustomerAuthModal({ isOpen, onClose }: CustomerAuthModalProps) {
             </div>
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-white/70 mb-2">Jayaram Mittai</p>
-              <h2 className="font-serif font-extrabold text-3xl leading-tight mb-3">
+              <h2 className="font-extrabold text-3xl leading-tight mb-3">
                 Fresh sweets, delivered to your door
               </h2>
               <p className="text-sm text-white/80 leading-relaxed">

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -8,6 +8,10 @@
 
 :root,
 html[data-theme="white-violet"] {
+  /* Overwritten by EcommerceNav once mounted (its real measured height);
+     this is only the first-paint fallback, sized for the tallest state
+     (promo banner + both nav rows) so content never starts underneath it. */
+  --nav-height: 140px;
   --bg-main: #f9f6ef;
   --bg-surface: #ffffff;
   --bg-card: rgba(255, 255, 255, 0.94);
@@ -99,7 +103,7 @@ html, body {
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  font-family: 'DM Sans', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -208,6 +212,16 @@ html[data-theme="violet-pearl"] input[type="date"]::-webkit-calendar-picker-indi
 .luxury-button-secondary:hover {
   background: rgba(255, 255, 255, 0.15);
   border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Hides the scrollbar on horizontally-scrollable strips (category pills,
+   etc.) while keeping them scrollable — referenced as `no-scrollbar`. */
+.no-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* old Edge/IE */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/new Edge */
 }
 
 /* Custom Scrollbars */

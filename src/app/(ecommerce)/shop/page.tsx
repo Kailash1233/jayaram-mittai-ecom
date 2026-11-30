@@ -8,7 +8,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { EcommerceNav } from '@/components/ecommerce/layout/EcommerceNav';
 import { HeroSlideshow } from '@/components/ecommerce/catalog/HeroSlideshow';
-import { SpecialCombosSection } from '@/components/ecommerce/catalog/SpecialCombosSection';
+import { SpecialCombosSection, SPECIAL_COMBOS_CATEGORY_SLUG } from '@/components/ecommerce/catalog/SpecialCombosSection';
 import { AnimatedSearchBar } from '@/components/ecommerce/catalog/AnimatedSearchBar';
 import { ProductGrid } from '@/components/ecommerce/catalog/ProductGrid';
 import { BookMenuModal } from '@/components/ecommerce/catalog/BookMenuModal';
@@ -50,8 +50,13 @@ export default function ShopPage() {
     loadData();
   }, []);
 
+  // Combos get their own featured strip above, not a tab in the main grid.
+  const comboProducts = products.filter((p) => p.category_id === SPECIAL_COMBOS_CATEGORY_SLUG);
+  const menuCategories = categories.filter((c) => c.id !== SPECIAL_COMBOS_CATEGORY_SLUG);
+
   // Filter products based on selected category & search query
   const filteredProducts = products.filter((product) => {
+    if (product.category_id === SPECIAL_COMBOS_CATEGORY_SLUG) return false;
     const matchesCategory =
       activeCategoryId === 'all' || product.category_id === activeCategoryId;
     const matchesSearch =
@@ -68,7 +73,7 @@ export default function ShopPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen pt-[96px] md:pt-[104px]">
+    <div className="flex flex-col min-h-screen" style={{ paddingTop: 'var(--nav-height)' }}>
       {/* Persistent Fixed Brand Nav with Navigation Buttons */}
       <EcommerceNav
         searchQuery={searchQuery}
@@ -88,8 +93,10 @@ export default function ShopPage() {
         onSelectCategory={handleSelectCategory}
       />
 
-      {/* Featured Special Combos Section */}
+      {/* Featured Special Combos Section — whatever the admin has added under
+          the "special-combos" category; renders nothing if that's empty. */}
       <SpecialCombosSection
+        products={comboProducts}
         onAdd={(name, e) => triggerFly(name, e)}
       />
 
@@ -102,7 +109,7 @@ export default function ShopPage() {
         <AnimatedSearchBar
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
-          categories={categories}
+          categories={menuCategories}
           activeCategoryId={activeCategoryId}
           onSelectCategory={setActiveCategoryId}
           totalItemsCount={filteredProducts.length}
@@ -115,7 +122,7 @@ export default function ShopPage() {
               <Sparkles className="w-3.5 h-3.5" />
               <span>Artisanal Specialties</span>
             </div>
-            <h2 className="font-serif font-extrabold text-2xl sm:text-3xl text-gray-900 dark:text-white">
+            <h2 className="font-extrabold text-2xl sm:text-3xl text-gray-900 dark:text-white">
               {activeCategoryId === 'all'
                 ? 'All Handcrafted Menu Items'
                 : categories.find((c) => c.id === activeCategoryId)?.name || 'Specialties'}
@@ -152,7 +159,7 @@ export default function ShopPage() {
             <span className="inline-block px-3 py-1 rounded-full bg-[#fe0000] text-white text-[10px] font-extrabold uppercase tracking-widest">
               Since 1978
             </span>
-            <h3 className="font-serif font-extrabold text-2xl sm:text-3xl text-gray-900 dark:text-white leading-tight">
+            <h3 className="font-extrabold text-2xl sm:text-3xl text-gray-900 dark:text-white leading-tight">
               Right From Your Grandmother's Kitchen...
             </h3>
             <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
@@ -160,15 +167,15 @@ export default function ShopPage() {
             </p>
             <div className="flex items-center gap-6 pt-2 border-t border-gray-100 dark:border-gray-800">
               <div>
-                <strong className="block font-serif font-bold text-xl text-[#fe0000]">1978</strong>
+                <strong className="block font-bold text-xl text-[#fe0000]">1978</strong>
                 <span className="text-xs text-gray-400 uppercase font-semibold">Since</span>
               </div>
               <div>
-                <strong className="block font-serif font-bold text-xl text-[#fe0000]">Chromepet</strong>
+                <strong className="block font-bold text-xl text-[#fe0000]">Chromepet</strong>
                 <span className="text-xs text-gray-400 uppercase font-semibold">Station Rd</span>
               </div>
               <div>
-                <strong className="block font-serif font-bold text-xl text-[#fe0000]">Nanganallur</strong>
+                <strong className="block font-bold text-xl text-[#fe0000]">Nanganallur</strong>
                 <span className="text-xs text-gray-400 uppercase font-semibold">M.G.R. Rd</span>
               </div>
             </div>

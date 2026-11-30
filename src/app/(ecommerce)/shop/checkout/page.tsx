@@ -219,7 +219,7 @@ export default function CheckoutPage() {
   if (items.length === 0) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-4">
-        <h2 className="font-serif font-bold text-2xl">Your cart is empty</h2>
+        <h2 className="font-bold text-2xl">Your cart is empty</h2>
         <p className="text-sm text-gray-500">Add sweets or snacks from our menu before proceeding to checkout.</p>
         <Link
           href="/shop"
@@ -264,7 +264,7 @@ export default function CheckoutPage() {
         <form onSubmit={handlePlaceOrder} className="lg:col-span-7 space-y-8">
           {/* Section 1: Customer Contact Info */}
           <div className="bg-[#fffdfa] dark:bg-[#1e1e24] p-6 sm:p-7 rounded-3xl border border-[#e8e4da] dark:border-[#2e2e38] shadow-sm space-y-4">
-            <h3 className="font-serif font-bold text-lg text-gray-900 dark:text-white flex items-center gap-2">
+            <h3 className="font-bold text-lg text-gray-900 dark:text-white flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-[#fe0000] text-white text-xs font-bold flex items-center justify-center">
                 1
               </span>
@@ -306,7 +306,7 @@ export default function CheckoutPage() {
 
           {/* Section 2: Delivery Location & Address */}
           <div className="bg-[#fffdfa] dark:bg-[#1e1e24] p-6 sm:p-7 rounded-3xl border border-[#e8e4da] dark:border-[#2e2e38] shadow-sm space-y-4">
-            <h3 className="font-serif font-bold text-lg text-gray-900 dark:text-white flex items-center gap-2">
+            <h3 className="font-bold text-lg text-gray-900 dark:text-white flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-[#fe0000] text-white text-xs font-bold flex items-center justify-center">
                 2
               </span>
@@ -401,7 +401,7 @@ export default function CheckoutPage() {
 
           {/* Section 3: Payment Method (Display priority strictly per the spec) */}
           <div className="bg-[#fffdfa] dark:bg-[#1e1e24] p-6 sm:p-7 rounded-3xl border border-[#e8e4da] dark:border-[#2e2e38] shadow-sm space-y-4">
-            <h3 className="font-serif font-bold text-lg text-gray-900 dark:text-white flex items-center gap-2">
+            <h3 className="font-bold text-lg text-gray-900 dark:text-white flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-[#fe0000] text-white text-xs font-bold flex items-center justify-center">
                 3
               </span>
@@ -590,7 +590,7 @@ export default function CheckoutPage() {
         {/* Right Column: Order Summary Card */}
         <div className="lg:col-span-5 space-y-6">
           <div className="bg-[#fffdfa] dark:bg-[#1e1e24] p-6 sm:p-7 rounded-3xl border border-[#e8e4da] dark:border-[#2e2e38] shadow-sm sticky top-24 space-y-6">
-            <h3 className="font-serif font-bold text-lg text-gray-900 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3">
+            <h3 className="font-bold text-lg text-gray-900 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3">
               Order Summary ({items.length} {items.length === 1 ? 'item' : 'items'})
             </h3>
 

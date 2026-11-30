@@ -30,7 +30,7 @@ export function HeroBanner({ onExploreClick }: { onExploreClick?: () => void }) 
             </div>
 
             {/* Main Headline */}
-            <h1 className="font-serif font-extrabold text-3xl sm:text-5xl lg:text-6xl text-gray-900 dark:text-white leading-[1.08] tracking-tight">
+            <h1 className="font-extrabold text-3xl sm:text-5xl lg:text-6xl text-gray-900 dark:text-white leading-[1.08] tracking-tight">
               Cherished Taste of Tradition,{' '}
               <span className="text-[#fe0000]">Delivered Fresh</span> to Your Doorstep.
             </h1>
@@ -88,7 +88,7 @@ export function HeroBanner({ onExploreClick }: { onExploreClick?: () => void }) 
                   <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#fe0000] text-[10px] font-bold uppercase tracking-wider mb-1">
                     Signature Gift Box
                   </span>
-                  <h3 className="font-serif font-bold text-lg text-white">
+                  <h3 className="font-bold text-lg text-white">
                     Grand Festive Celebration Box
                   </h3>
                   <p className="text-xs text-white/90 line-clamp-1">
