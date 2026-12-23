@@ -30,7 +30,9 @@ function joinMessage(message: unknown): string {
 /** Low-level proxy call, shared with the admin client (adminClient.ts) which attaches its own token. */
 export async function rawRequest<T>(path: string, options: RequestInit = {}, accessToken?: string): Promise<T> {
   const headers = new Headers(options.headers);
-  headers.set('Content-Type', 'application/json');
+  if (!(options.body instanceof FormData)) {
+    headers.set('Content-Type', 'application/json');
+  }
   if (accessToken) headers.set('Authorization', `Bearer ${accessToken}`);
 
   const res = await fetch(`/api/proxy${path}`, { ...options, headers });

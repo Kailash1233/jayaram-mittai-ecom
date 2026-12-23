@@ -15,6 +15,28 @@ import { JayaramMittaiProduct } from '@/lib/ecommerce/types';
 import { evaluateProductAvailability } from '@/lib/ecommerce/calculations';
 import { useCart } from '@/context/CartContext';
 
+const FALLBACK_IMAGE = '/images/food/Rasamalai_plated_on_white_dish_202608251905.jpeg';
+
+function getProductImageSrc(src: string | null): string {
+  if (!src) return FALLBACK_IMAGE;
+  if (src.startsWith('/') && !src.startsWith('//')) return src;
+
+  try {
+    const url = new URL(src);
+    if (
+      url.protocol === 'https:' &&
+      (url.hostname === 'images.unsplash.com' ||
+        url.hostname.endsWith('.supabase.co'))
+    ) {
+      return src;
+    }
+  } catch {
+    return FALLBACK_IMAGE;
+  }
+
+  return FALLBACK_IMAGE;
+}
+
 interface ProductCardProps {
   product: JayaramMittaiProduct;
   onAdd?: (productName: string, event: React.MouseEvent) => void;
@@ -22,9 +44,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product, onAdd }: ProductCardProps) {
   const { items, addItem, updateQuantity } = useCart();
-  const [imgSrc, setImgSrc] = useState(
-    product.image_url || '/images/food/Rasamalai_plated_on_white_dish_202608251905.jpeg'
-  );
+  const [imgSrc, setImgSrc] = useState(() => getProductImageSrc(product.image_url));
 
   const cartItem = items.find((i) => i.product.id === product.id);
   const quantity = cartItem ? cartItem.quantity : 0;
@@ -60,7 +80,7 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
               }`}
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               onError={() =>
-                setImgSrc('/images/food/Rasamalai_plated_on_white_dish_202608251905.jpeg')
+                setImgSrc(FALLBACK_IMAGE)
               }
             />
 
@@ -132,6 +152,9 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
         )}
         <div className="flex items-baseline gap-1 mt-1.5">
           <span className="text-sm font-extrabold text-gray-900 dark:text-white">₹{product.price}</span>
+          {product.original_price != null && product.original_price > product.price && (
+            <span className="text-xs text-gray-400 line-through">₹{product.original_price}</span>
+          )}
         </div>
       </Link>
 

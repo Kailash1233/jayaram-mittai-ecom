@@ -37,7 +37,7 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-sm bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
         <div className="flex flex-col items-center text-center mb-6">
           <div className="w-14 h-14 rounded-full bg-[#fe0000] p-1.5 mb-3 flex items-center justify-center">
-            <Image src="/logo.png" alt="Jayaram Mittai" width={44} height={44} className="object-contain" />
+            <Image src="/logo.png" alt="Jayaram Mittai" width={44} height={44} className="object-contain" style={{ width: '100%', height: '100%' }} />
           </div>
           <h1 className="text-lg font-bold text-gray-900">Staff Dashboard</h1>
           <p className="text-xs text-gray-500 mt-1">Sign in to manage orders and stock.</p>

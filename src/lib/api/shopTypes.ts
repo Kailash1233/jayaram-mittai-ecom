@@ -5,6 +5,8 @@
 // and camelCase across objects).
 // =============================================================================
 
+import type { ProductUnitType } from '../ecommerce/types';
+
 /** The out-of-stock state machine's possible values. See the backend's `src/catalog/stock-state.ts`. */
 export type ShopApiStockState =
   | 'in_stock'
@@ -17,6 +19,10 @@ export interface ShopApiProduct {
   product_id: string;
   name: string;
   price: number;
+  original_price?: number | null;
+  quantity?: number | null;
+  unit_type?: ProductUnitType | null;
+  unit?: string | null;
   image_url: string;
   description: string;
   /** Resolved server-side; absent only on responses from an old backend build. */

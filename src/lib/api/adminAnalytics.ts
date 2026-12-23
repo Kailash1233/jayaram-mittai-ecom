@@ -11,7 +11,6 @@ export interface SalesAnalytics {
     totalOrders: number;
     totalRevenue: number;
     totalDeliveryFees: number;
-    avgOrderValue: number;
   };
   byStatus: Record<string, number>;
   byPayment: Record<string, number>;
@@ -33,9 +32,70 @@ export interface ZoneAnalytics {
     orderCount: number;
     totalRevenue: number;
     totalDeliveryFees: number;
-    avgOrderValue: number;
     statusBreakdown: Record<string, number>;
   }[];
+}
+
+export interface TodayAnalytics {
+  totalOrders: number;
+  totalRevenue: number;
+}
+
+export interface TotalCompletedOrders {
+  totalCompletedOrders: number;
+}
+
+export interface TodayOrderSummary {
+  id: string;
+  order_number: string;
+  customer: { fullName: string; phone: string };
+  amount: number;
+  deliveryCharge: number;
+  status: string;
+  order_date_time: string;
+}
+
+export interface OrdersChartPoint {
+  date: string;
+  orderCount: number;
+}
+
+export interface RevenueAnalytics {
+  dailyRevenue: number;
+  weeklyRevenue: number;
+  monthlyRevenue: number;
+  dateWiseRevenue: { date: string; revenue: number }[];
+}
+
+export async function getTodayAnalytics(): Promise<TodayAnalytics> {
+  return adminFetch<TodayAnalytics>('/admin/analytics/today');
+}
+
+export async function getTotalCompletedOrders(): Promise<TotalCompletedOrders> {
+  return adminFetch<TotalCompletedOrders>('/admin/analytics/total-orders');
+}
+
+export async function getTodayOrders(): Promise<TodayOrderSummary[]> {
+  return adminFetch<TodayOrderSummary[]>('/admin/analytics/orders/today');
+}
+
+export async function getOrdersChart(
+  period: 'daily' | 'weekly' | 'monthly' = 'daily',
+): Promise<OrdersChartPoint[]> {
+  return adminFetch<OrdersChartPoint[]>(
+    `/admin/analytics/orders/chart?period=${encodeURIComponent(period)}`,
+  );
+}
+
+export async function getRevenueAnalytics(
+  from?: string,
+  to?: string,
+): Promise<RevenueAnalytics> {
+  const params = new URLSearchParams();
+  if (from) params.set('from', from);
+  if (to) params.set('to', to);
+  const qs = params.toString();
+  return adminFetch<RevenueAnalytics>(`/admin/analytics/revenue${qs ? `?${qs}` : ''}`);
 }
 
 export async function getSalesAnalytics(from?: string, to?: string): Promise<SalesAnalytics> {

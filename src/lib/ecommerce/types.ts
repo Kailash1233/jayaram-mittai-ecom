@@ -63,12 +63,17 @@ export interface JayaramMittaiCategory {
   updated_at: string;
 }
 
+export type ProductUnitType = 'Ltr' | 'Kg' | 'Piece';
+
 export interface JayaramMittaiProduct {
   id: string;
   category_id: string | null;
   name: string;
   description: string | null;
   price: number;
+  original_price?: number | null;
+  quantity?: number | null;
+  unit_type?: ProductUnitType | null;
   unit: string; // e.g. "250g", "500g", "1 kg", "1 pc"
   image_url: string | null;
   is_active: boolean;

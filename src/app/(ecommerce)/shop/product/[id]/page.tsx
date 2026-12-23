@@ -138,6 +138,9 @@ export default function ProductDetailPage() {
 
             <div className="mt-5 flex items-baseline gap-1.5">
               <span className="text-2xl font-extrabold text-[#fe0000]">₹{product.price}</span>
+              {product.original_price != null && product.original_price > product.price && (
+                <span className="text-base text-gray-400 line-through">₹{product.original_price}</span>
+              )}
               {product.unit && <span className="text-sm text-gray-500">/ {product.unit}</span>}
             </div>
 

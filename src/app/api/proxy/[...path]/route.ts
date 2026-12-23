@@ -25,7 +25,7 @@ async function forward(req: NextRequest, path: string[]) {
     upstreamRes = await fetch(targetUrl, {
       method: req.method,
       headers,
-      body: hasBody ? await req.text() : undefined,
+      body: hasBody ? await req.arrayBuffer() : undefined,
       cache: 'no-store',
     });
   } catch {

@@ -165,7 +165,7 @@ export function CustomerAuthModal({ isOpen, onClose }: CustomerAuthModalProps) {
           <div className="absolute inset-0 bg-gradient-to-br from-[#cc0000]/95 via-[#fe0000]/90 to-[#7a0000]/95" />
           <div className="relative h-full flex flex-col justify-between p-8 text-white">
             <div className="w-11 h-11 rounded-full bg-white p-1.5 flex items-center justify-center">
-              <Image src="/logo.png" alt="Jayaram Mittai" width={32} height={32} className="object-contain" />
+              <Image src="/logo.png" alt="Jayaram Mittai" width={32} height={32} className="object-contain" style={{ width: '100%', height: '100%' }} />
             </div>
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-white/70 mb-2">Jayaram Mittai</p>
@@ -185,7 +185,7 @@ export function CustomerAuthModal({ isOpen, onClose }: CustomerAuthModalProps) {
           <div className="w-full max-w-sm mx-auto">
             <div className="sm:hidden flex items-center gap-2.5 mb-6">
               <div className="w-10 h-10 rounded-full bg-[#fe0000] p-1 flex items-center justify-center shrink-0">
-                <Image src="/logo.png" alt="Jayaram Mittai" width={32} height={32} className="object-contain" />
+                <Image src="/logo.png" alt="Jayaram Mittai" width={32} height={32} className="object-contain" style={{ width: '100%', height: '100%' }} />
               </div>
               <span className="font-serif font-extrabold text-lg">Jayaram Mittai</span>
             </div>

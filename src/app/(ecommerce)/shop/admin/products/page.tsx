@@ -9,17 +9,19 @@
 // =============================================================================
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, Pencil, Plus, RefreshCw, Search, X } from 'lucide-react';
+import { AlertTriangle, ImagePlus, LoaderCircle, Pencil, Plus, RefreshCw, Search, X } from 'lucide-react';
 import {
   createAdminProduct,
   listAdminProducts,
   updateAdminProduct,
   updateAdminProductStock,
+  uploadAdminProductImage,
   STOCK_STATE_LABELS,
   type AdminProduct,
   type StockAction,
   type StockState,
 } from '@/lib/api/adminProducts';
+import type { ProductUnitType } from '@/lib/ecommerce/types';
 import { ApiError } from '@/lib/api/client';
 
 const STATE_STYLES: Record<StockState, string> = {
@@ -29,6 +31,73 @@ const STATE_STYLES: Record<StockState, string> = {
   scheduled_hold: 'bg-blue-50 text-blue-700',
   permanent_out_of_stock: 'bg-gray-100 text-gray-500',
 };
+
+function ImageUploadField({
+  value,
+  onChange,
+  required = false,
+}: {
+  value: string;
+  onChange: (url: string) => void;
+  required?: boolean;
+}) {
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const upload = async (file: File | undefined) => {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Image must be 5 MB or smaller.');
+      return;
+    }
+
+    setUploading(true);
+    setError(null);
+    try {
+      const result = await uploadAdminProductImage(file);
+      onChange(result.url);
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : 'Could not upload image.');
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <div className="block text-xs font-bold text-gray-600">
+      Product image{required ? ' *' : ''}
+      {value ? (
+        <div className="mt-2 relative h-32 rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
+          <img src={value} alt="Product preview" className="w-full h-full object-cover" />
+          <button
+            type="button"
+            onClick={() => onChange('')}
+            className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/95 text-gray-600 shadow flex items-center justify-center"
+            aria-label="Remove image"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      ) : null}
+      <label className="mt-2 flex items-center justify-center gap-2 w-full py-2.5 border border-dashed border-gray-300 rounded-xl text-sm text-gray-600 cursor-pointer hover:border-[#fe0000] hover:text-[#fe0000]">
+        {uploading ? (
+          <LoaderCircle className="w-4 h-4 animate-spin" />
+        ) : (
+          <ImagePlus className="w-4 h-4" />
+        )}
+        <span>{uploading ? 'Uploading…' : value ? 'Replace image' : 'Choose image from device'}</span>
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/gif"
+          className="hidden"
+          disabled={uploading}
+          onChange={(e) => void upload(e.target.files?.[0])}
+        />
+      </label>
+      {error ? <p className="mt-1 text-xs text-red-600">{error}</p> : null}
+    </div>
+  );
+}
 
 function StockBadge({ state }: { state: StockState }) {
   return (
@@ -160,11 +229,19 @@ function EditProductModal({
   onClose: () => void;
   onSaved: (updated: AdminProduct) => void;
 }) {
+  const isSpecialFestival = product.categorySlug === 'special-combos';
   const [name, setName] = useState(product.name);
   const [price, setPrice] = useState(String(product.price));
+  const [originalPrice, setOriginalPrice] = useState(
+    product.originalPrice == null ? '' : String(product.originalPrice),
+  );
   const [stock, setStock] = useState(String(product.stock ?? ''));
-  const [unit, setUnit] = useState(product.unit ?? '');
+  const [quantity, setQuantity] = useState(
+    product.quantity == null ? '' : String(product.quantity),
+  );
+  const [unitType, setUnitType] = useState<ProductUnitType | ''>(product.unitType ?? '');
   const [description, setDescription] = useState(product.description ?? '');
+  const [imageUrl, setImageUrl] = useState(product.images[0] ?? '');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -175,9 +252,17 @@ function EditProductModal({
       const updated = await updateAdminProduct(product.productId, {
         name,
         price: Number(price),
+        originalPrice: originalPrice === '' ? null : Number(originalPrice),
+        quantity: quantity === '' ? null : Number(quantity),
+        unitType: unitType || null,
         stock: stock === '' ? undefined : Number(stock),
-        unit: unit || undefined,
         description: description || undefined,
+        images:
+          imageUrl.trim() === (product.images[0] ?? '')
+            ? undefined
+            : imageUrl.trim()
+              ? [imageUrl.trim()]
+              : [],
       });
       onSaved(updated);
       onClose();
@@ -201,20 +286,36 @@ function EditProductModal({
         </label>
         <div className="grid grid-cols-2 gap-2">
           <label className="block text-xs font-bold text-gray-600">Price (₹)
-            <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
+            <input type="number" min={0} step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
           </label>
           <label className="block text-xs font-bold text-gray-600">Stock qty
             <input type="number" value={stock} onChange={(e) => setStock(e.target.value)} className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
           </label>
         </div>
-        <label className="block text-xs font-bold text-gray-600">Unit (e.g. 250g)
-          <input value={unit} onChange={(e) => setUnit(e.target.value)} className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
-        </label>
+        {isSpecialFestival && (
+          <label className="block text-xs font-bold text-gray-600">Strike-through Price (₹, optional)
+            <input type="number" min={0} step="0.01" value={originalPrice} onChange={(e) => setOriginalPrice(e.target.value)} className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
+          </label>
+        )}
+        <div className="grid grid-cols-2 gap-2">
+          <label className="block text-xs font-bold text-gray-600">Qty per item
+            <input type="number" min={0.001} step={unitType === 'Piece' ? 1 : 0.001} value={quantity} onChange={(e) => setQuantity(e.target.value)} placeholder={unitType === 'Piece' ? 'e.g. 1' : 'e.g. 0.5'} className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
+          </label>
+          <label className="block text-xs font-bold text-gray-600">Unit type
+            <select value={unitType} onChange={(e) => setUnitType(e.target.value as ProductUnitType | '')} className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm">
+              <option value="">Select unit</option>
+              <option value="Ltr">Ltr</option>
+              <option value="Kg">Kg</option>
+              <option value="Piece">Piece</option>
+            </select>
+          </label>
+        </div>
         <label className="block text-xs font-bold text-gray-600">Description
           <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
         </label>
+        <ImageUploadField value={imageUrl} onChange={setImageUrl} />
         <button
-          disabled={busy}
+          disabled={busy || !quantity || !Number.isFinite(Number(quantity)) || Number(quantity) <= 0 || !unitType || (unitType === 'Piece' && !Number.isInteger(Number(quantity)))}
           onClick={save}
           className="w-full py-2.5 rounded-xl bg-[#fe0000] hover:bg-[#cc0000] text-white font-bold text-sm disabled:opacity-50"
         >
@@ -225,17 +326,41 @@ function EditProductModal({
   );
 }
 
-function CreateProductModal({ onClose, onCreated }: { onClose: () => void; onCreated: (p: AdminProduct) => void }) {
-  const [categorySlug, setCategorySlug] = useState('');
-  const [categoryName, setCategoryName] = useState('');
+function CreateProductModal({
+  onClose,
+  onCreated,
+  specialFestival = false,
+}: {
+  onClose: () => void;
+  onCreated: (p: AdminProduct) => void;
+  specialFestival?: boolean;
+}) {
+  const [categorySlug, setCategorySlug] = useState(specialFestival ? 'special-combos' : '');
+  const [categoryName, setCategoryName] = useState(specialFestival ? 'Special Festival' : '');
   const [productId, setProductId] = useState('');
   const [name, setName] = useState('');
   const [price, setPrice] = useState('');
+  const [originalPrice, setOriginalPrice] = useState('');
+  const [quantity, setQuantity] = useState('');
+  const [unitType, setUnitType] = useState<ProductUnitType | ''>('');
   const [stock, setStock] = useState('');
+  const [description, setDescription] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
   const create = async () => {
+    if (
+      !quantity ||
+      !Number.isFinite(Number(quantity)) ||
+      Number(quantity) <= 0 ||
+      !unitType ||
+      (unitType === 'Piece' && !Number.isInteger(Number(quantity)))
+    ) {
+      setErr('Enter a valid quantity and select a unit type.');
+      return;
+    }
+
     setBusy(true);
     setErr(null);
     try {
@@ -244,8 +369,13 @@ function CreateProductModal({ onClose, onCreated }: { onClose: () => void; onCre
         categoryName: categoryName || undefined,
         productId,
         name,
+        description: description || undefined,
         price: Number(price),
+        originalPrice: originalPrice === '' ? undefined : Number(originalPrice),
+        quantity: Number(quantity),
+        unitType,
         stock: stock === '' ? undefined : Number(stock),
+        images: imageUrl.trim() ? [imageUrl.trim()] : undefined,
       });
       onCreated(created);
       onClose();
@@ -260,18 +390,22 @@ function CreateProductModal({ onClose, onCreated }: { onClose: () => void; onCre
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div className="w-full max-w-md bg-white rounded-2xl p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="font-bold text-sm">Add a new product</h3>
+          <h3 className="font-bold text-sm">{specialFestival ? 'Add a Special Festival Product' : 'Add a new product'}</h3>
           <button onClick={onClose}><X className="w-4 h-4 text-gray-400" /></button>
         </div>
         {err && <p className="text-xs text-red-600">{err}</p>}
-        <div className="grid grid-cols-2 gap-2">
-          <label className="block text-xs font-bold text-gray-600">Category slug
-            <input value={categorySlug} onChange={(e) => setCategorySlug(e.target.value)} placeholder="desserts" className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
-          </label>
-          <label className="block text-xs font-bold text-gray-600">Category name (if new)
-            <input value={categoryName} onChange={(e) => setCategoryName(e.target.value)} placeholder="Desserts" className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
-          </label>
-        </div>
+        {specialFestival ? (
+          <p className="text-xs text-gray-500">This product will appear in the storefront Special Festival section.</p>
+        ) : (
+          <div className="grid grid-cols-2 gap-2">
+            <label className="block text-xs font-bold text-gray-600">Category slug
+              <input value={categorySlug} onChange={(e) => setCategorySlug(e.target.value)} placeholder="desserts" className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
+            </label>
+            <label className="block text-xs font-bold text-gray-600">Category name (if new)
+              <input value={categoryName} onChange={(e) => setCategoryName(e.target.value)} placeholder="Desserts" className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
+            </label>
+          </div>
+        )}
         <label className="block text-xs font-bold text-gray-600">Product slug (unique)
           <input value={productId} onChange={(e) => setProductId(e.target.value)} placeholder="royal-rasamalai" className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
         </label>
@@ -280,14 +414,45 @@ function CreateProductModal({ onClose, onCreated }: { onClose: () => void; onCre
         </label>
         <div className="grid grid-cols-2 gap-2">
           <label className="block text-xs font-bold text-gray-600">Price (₹)
-            <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
+            <input type="number" min={0} step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
           </label>
           <label className="block text-xs font-bold text-gray-600">Initial stock
             <input type="number" value={stock} onChange={(e) => setStock(e.target.value)} className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
           </label>
         </div>
+        <div className="grid grid-cols-2 gap-2">
+          <label className="block text-xs font-bold text-gray-600">Qty per item
+            <input type="number" min={0.001} step={unitType === 'Piece' ? 1 : 0.001} value={quantity} onChange={(e) => setQuantity(e.target.value)} placeholder={unitType === 'Piece' ? 'e.g. 1' : 'e.g. 0.5'} className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
+          </label>
+          <label className="block text-xs font-bold text-gray-600">Unit type
+            <select value={unitType} onChange={(e) => setUnitType(e.target.value as ProductUnitType | '')} className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm">
+              <option value="">Select unit</option>
+              <option value="Ltr">Ltr</option>
+              <option value="Kg">Kg</option>
+              <option value="Piece">Piece</option>
+            </select>
+          </label>
+        </div>
+        {specialFestival && (
+          <>
+            <label className="block text-xs font-bold text-gray-600">Strike-through Price (₹, optional)
+              <input type="number" min={0} step="0.01" value={originalPrice} onChange={(e) => setOriginalPrice(e.target.value)} placeholder="Regular price before discount" className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
+            </label>
+            <label className="block text-xs font-bold text-gray-600">Description
+              <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
+            </label>
+            <ImageUploadField
+              value={imageUrl}
+              onChange={setImageUrl}
+              required
+            />
+          </>
+        )}
+        {!specialFestival && (
+          <ImageUploadField value={imageUrl} onChange={setImageUrl} />
+        )}
         <button
-          disabled={busy || !categorySlug || !productId || !name || !price}
+          disabled={busy || !categorySlug || !productId || !name || !price || !quantity || !Number.isFinite(Number(quantity)) || Number(quantity) <= 0 || !unitType || (unitType === 'Piece' && !Number.isInteger(Number(quantity))) || (specialFestival && (!description || !imageUrl))}
           onClick={create}
           className="w-full py-2.5 rounded-xl bg-[#fe0000] hover:bg-[#cc0000] text-white font-bold text-sm disabled:opacity-50"
         >
@@ -305,6 +470,7 @@ export default function AdminProductsPage() {
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState<AdminProduct | null>(null);
   const [creating, setCreating] = useState(false);
+  const [creatingFestivalProduct, setCreatingFestivalProduct] = useState(false);
 
   const load = async () => {
     try {
@@ -341,12 +507,22 @@ export default function AdminProductsPage() {
         <EditProductModal product={editing} onClose={() => setEditing(null)} onSaved={replaceProduct} />
       )}
       {creating && <CreateProductModal onClose={() => setCreating(false)} onCreated={replaceProduct} />}
+      {creatingFestivalProduct && (
+        <CreateProductModal
+          specialFestival
+          onClose={() => setCreatingFestivalProduct(false)}
+          onCreated={replaceProduct}
+        />
+      )}
 
       <div className="flex items-center justify-between flex-wrap gap-3">
         <h1 className="text-xl font-extrabold text-gray-900">Products &amp; Stock</h1>
         <div className="flex items-center gap-2">
           <button onClick={load} className="flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-gray-800 px-3 py-1.5 rounded-full border border-gray-200 hover:bg-gray-50">
             <RefreshCw className="w-3.5 h-3.5" /> Refresh
+          </button>
+          <button onClick={() => setCreatingFestivalProduct(true)} className="flex items-center gap-1.5 text-xs font-bold text-[#fe0000] border border-[#fe0000] hover:bg-red-50 px-3 py-1.5 rounded-full">
+            <Plus className="w-3.5 h-3.5" /> Add Special Festival Product
           </button>
           <button onClick={() => setCreating(true)} className="flex items-center gap-1.5 text-xs font-bold text-white bg-[#fe0000] hover:bg-[#cc0000] px-3 py-1.5 rounded-full">
             <Plus className="w-3.5 h-3.5" /> Add Product
@@ -391,7 +567,15 @@ export default function AdminProductsPage() {
                   )}
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="font-bold text-gray-900">₹{product.price}</p>
+                  <p className="font-bold text-gray-900">
+                    ₹{product.price}
+                    {product.originalPrice != null && product.originalPrice > product.price && (
+                      <span className="ml-1 text-gray-400 line-through">₹{product.originalPrice}</span>
+                    )}
+                  </p>
+                  {product.quantity != null && product.unitType && (
+                    <p className="text-xs text-gray-400">{product.quantity} {product.unitType} per item</p>
+                  )}
                   <p className="text-xs text-gray-400">{product.stock ?? '—'} in stock</p>
                 </div>
               </div>

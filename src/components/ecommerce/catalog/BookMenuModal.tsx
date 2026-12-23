@@ -502,7 +502,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
         <div className="bg-[#fe0000] text-white px-4 sm:px-5 py-3.5 flex items-center justify-between shadow-md shrink-0">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <div className="w-8 h-8 rounded-full bg-white p-1 flex items-center justify-center shadow-sm shrink-0">
-              <Image src="/logo.png" alt="Jayaram Mittai" width={28} height={28} className="object-contain" />
+              <Image src="/logo.png" alt="Jayaram Mittai" width={28} height={28} className="object-contain" style={{ width: '100%', height: '100%' }} />
             </div>
             <div>
               <h3 className="font-extrabold text-sm sm:text-base text-white">Menu Card</h3>

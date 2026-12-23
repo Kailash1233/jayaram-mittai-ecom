@@ -106,7 +106,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <aside className="hidden md:flex w-56 shrink-0 flex-col border-r border-gray-200 bg-white">
         <div className="h-16 flex items-center gap-2.5 px-5 border-b border-gray-100">
           <div className="w-9 h-9 rounded-full bg-[#fe0000] p-1 flex items-center justify-center shrink-0">
-            <Image src="/logo.png" alt="" width={28} height={28} className="object-contain" />
+            <Image src="/logo.png" alt="" width={28} height={28} className="object-contain" style={{ width: '100%', height: '100%' }} />
           </div>
           <span className="font-bold text-sm leading-tight">Jayaram Mittai<br /><span className="text-[10px] font-semibold text-gray-400 tracking-wider uppercase">Staff Panel</span></span>
         </div>
@@ -146,7 +146,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <header className="h-16 shrink-0 bg-white border-b border-gray-200 flex items-center justify-between px-4 sm:px-6">
           <div className="md:hidden flex items-center gap-2">
             <div className="w-8 h-8 rounded-full bg-[#fe0000] p-1 flex items-center justify-center">
-              <Image src="/logo.png" alt="" width={24} height={24} className="object-contain" />
+              <Image src="/logo.png" alt="" width={24} height={24} className="object-contain" style={{ width: '100%', height: '100%' }} />
             </div>
             <span className="font-bold text-sm">Staff Panel</span>
           </div>

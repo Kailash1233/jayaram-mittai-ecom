@@ -121,7 +121,7 @@ export function EcommerceNav({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-3 sm:gap-5">
         <Link href="/shop" className="flex items-center gap-2.5 group shrink-0">
           <div className="w-10 h-10 rounded-full bg-white p-1 shadow-sm flex items-center justify-center overflow-hidden transition-transform group-hover:scale-105">
-            <Image src="/logo.png" alt="Jayaram Mittai Logo" width={36} height={36} className="object-contain" priority />
+            <Image src="/logo.png" alt="Jayaram Mittai Logo" width={36} height={36} className="object-contain" style={{ width: '100%', height: '100%' }} priority />
           </div>
           <div className="hidden sm:block leading-none">
             <span className="font-serif font-extrabold text-lg text-white tracking-tight block">Jayaram Mittai</span>

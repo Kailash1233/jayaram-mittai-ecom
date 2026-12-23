@@ -30,7 +30,10 @@ function toProducts(group: ShopApiCategoryGroup): JayaramMittaiProduct[] {
     name: p.name,
     description: p.description || null,
     price: p.price,
-    unit: '', // not returned by the Shop API
+    original_price: p.original_price ?? null,
+    quantity: p.quantity ?? null,
+    unit_type: p.unit_type ?? null,
+    unit: p.unit || '',
     image_url: p.image_url || null,
     is_active: true,
     created_at: now,

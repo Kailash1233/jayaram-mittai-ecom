@@ -5,6 +5,7 @@
 // =============================================================================
 
 import { adminFetch } from './adminClient';
+import type { ProductUnitType } from '../ecommerce/types';
 
 export type StockState =
   | 'in_stock'
@@ -20,6 +21,9 @@ export interface AdminProduct {
   name: string;
   description: string | null;
   price: number;
+  originalPrice: number | null;
+  quantity: number | null;
+  unitType: ProductUnitType | null;
   unit: string | null;
   stock: number | null;
   images: string[];
@@ -36,7 +40,9 @@ export interface CreateAdminProductInput {
   name: string;
   description?: string;
   price: number;
-  unit?: string;
+  originalPrice?: number;
+  quantity: number;
+  unitType: ProductUnitType;
   stock?: number;
   images?: string[];
 }
@@ -45,7 +51,9 @@ export interface UpdateAdminProductInput {
   name?: string;
   description?: string;
   price?: number;
-  unit?: string;
+  originalPrice?: number | null;
+  quantity?: number | null;
+  unitType?: ProductUnitType | null;
   stock?: number;
   images?: string[];
 }
@@ -91,6 +99,15 @@ export async function updateAdminProductStock(
   return adminFetch<AdminProduct>(`/admin/products/${encodeURIComponent(productId)}/stock`, {
     method: 'PATCH',
     body: JSON.stringify(input),
+  });
+}
+
+export async function uploadAdminProductImage(file: File): Promise<{ url: string }> {
+  const form = new FormData();
+  form.append('file', file);
+  return adminFetch<{ url: string }>('/admin/products/upload-image', {
+    method: 'POST',
+    body: form,
   });
 }
 
