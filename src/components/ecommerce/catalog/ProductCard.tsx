@@ -75,7 +75,7 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
           overflow-hidden when it overlaps the image/content boundary. */}
       <div className="relative w-full aspect-square bg-[#f9f4ec] dark:bg-[#25252d]">
         <div className="absolute inset-0 overflow-hidden">
-          <Link href={`/shop/product/${product.id}`} className="block w-full h-full">
+          <Link href={`/shop/product/${product.id}`} className="relative block w-full h-full">
             <Image
               src={imgSrc}
               alt={product.name}
@@ -90,7 +90,7 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
             />
 
             {availability.isAvailable && (
-              <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-wide">
+              <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 px-1.5 sm:px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-sm text-white text-[8px] sm:text-[9px] font-bold uppercase tracking-wide">
                 {tagBadge}
               </span>
             )}
@@ -115,52 +115,52 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
               addItem(product, 1);
               if (onAdd) onAdd(product.name, e);
             }}
-            className="absolute bottom-0 right-2 translate-y-1/2 px-4 py-1.5 rounded-lg bg-white dark:bg-[#1e1e24] text-[#fe0000] font-extrabold text-xs border border-[#fe0000]/30 shadow-md hover:bg-[#fff5f5] transition-colors"
+            className="absolute bottom-0 right-1.5 sm:right-2 translate-y-1/2 px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-lg bg-white dark:bg-[#1e1e24] text-[#fe0000] font-extrabold text-[10px] sm:text-xs border border-[#fe0000]/30 shadow-md hover:bg-[#fff5f5] transition-colors"
             aria-label={`Add ${product.name} to cart`}
           >
             ADD
           </button>
         )}
         {availability.isAvailable && quantity > 0 && (
-          <div className="absolute bottom-0 right-2 translate-y-1/2 flex items-center gap-2 bg-[#fe0000] px-2 py-1 rounded-lg text-white font-bold shadow-md">
+          <div className="absolute bottom-0 right-1.5 sm:right-2 translate-y-1/2 flex items-center gap-1 sm:gap-2 bg-[#fe0000] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-lg text-white font-bold shadow-md">
             <button
               onClick={() => updateQuantity(product.id, quantity - 1)}
               className="p-0.5 hover:bg-white/20 rounded transition-colors"
               aria-label="Decrease quantity"
             >
-              <Minus className="w-3.5 h-3.5" />
+              <Minus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             </button>
-            <span className="text-xs font-extrabold w-3 text-center">{quantity}</span>
+            <span className="text-[10px] sm:text-xs font-extrabold w-3 text-center">{quantity}</span>
             <button
               onClick={() => updateQuantity(product.id, quantity + 1)}
               className="p-0.5 hover:bg-white/20 rounded transition-colors"
               aria-label="Increase quantity"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             </button>
           </div>
         )}
       </div>
 
       {/* Card Content */}
-      <Link href={`/shop/product/${product.id}`} className="block px-3 pt-3 pb-3">
-        <h3 className="font-bold text-sm text-gray-900 dark:text-gray-100 line-clamp-1 group-hover:text-[#fe0000] transition-colors">
+      <Link href={`/shop/product/${product.id}`} className="block px-2 pt-2 pb-2 sm:px-3 sm:pt-3 sm:pb-3">
+        <h3 className="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 line-clamp-1 group-hover:text-[#fe0000] transition-colors">
           {product.name}
         </h3>
-        <p className="text-[11px] text-gray-400 dark:text-gray-500 line-clamp-1 mt-0.5">
+        <p className="text-[10px] sm:text-[11px] text-gray-400 dark:text-gray-500 line-clamp-1 mt-0.5">
           {product.unit || 'Pack'}
         </p>
         {product.description && (
-          <p className="text-[11px] text-gray-500 dark:text-gray-400 line-clamp-2 mt-1 leading-snug">
+          <p className="hidden sm:block text-[11px] text-gray-500 dark:text-gray-400 line-clamp-2 mt-1 leading-snug">
             {product.description}
           </p>
         )}
-        <div className="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
-          <span className="text-sm font-extrabold text-gray-900 dark:text-white">₹{product.price}</span>
+        <div className="flex items-baseline gap-1 sm:gap-1.5 mt-1 sm:mt-1.5 flex-wrap">
+          <span className="text-xs sm:text-sm font-extrabold text-gray-900 dark:text-white">₹{product.price}</span>
           {hasDiscount && (
             <>
-              <span className="text-xs text-gray-400 line-through">₹{product.original_price}</span>
-              <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
+              <span className="text-[10px] sm:text-xs text-gray-400 line-through">₹{product.original_price}</span>
+              <span className="text-[9px] sm:text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-1 sm:px-1.5 py-0.5 rounded">
                 {discountPercent}% OFF
               </span>
             </>
@@ -169,8 +169,8 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
       </Link>
 
       {!availability.isAvailable && (
-        <div className="px-3 pb-3">
-          <span className="inline-block text-[11px] font-bold text-gray-400 px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-md cursor-not-allowed">
+        <div className="px-2 pb-2 sm:px-3 sm:pb-3">
+          <span className="inline-block text-[10px] sm:text-[11px] font-bold text-gray-400 px-2.5 sm:px-3 py-0.5 sm:py-1 bg-gray-100 dark:bg-gray-800 rounded-md cursor-not-allowed">
             Sold Out
           </span>
         </div>

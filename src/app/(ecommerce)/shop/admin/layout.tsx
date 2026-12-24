@@ -29,18 +29,21 @@ interface ReviewToast {
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const session = useAdminSession();
+  const { session, isReady } = useAdminSession();
   const ringing = useRingingIds();
   const [reviewToasts, setReviewToasts] = useState<ReviewToast[]>([]);
   const [isChangePasswordOpen, setIsChangePasswordOpen] = useState(false);
   const isLoginPage = pathname === '/shop/admin/login';
 
-  // Guard: bounce to login when signed out (and never redirect away from the login page itself).
+  // Guard: bounce to login when signed out (and never redirect away from the
+  // login page itself). Waits for isReady so a logged-in admin doesn't get
+  // bounced on every load — session is briefly null either way until the
+  // localStorage check finishes (see useAdminSession for why).
   useEffect(() => {
-    if (!isLoginPage && !session) {
+    if (isReady && !isLoginPage && !session) {
       router.replace('/shop/admin/login');
     }
-  }, [isLoginPage, session, router]);
+  }, [isReady, isLoginPage, session, router]);
 
   // Seed the "new, unaccepted" set on load/sign-in, then keep it live over the socket.
   useEffect(() => {
@@ -98,6 +101,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }, [ringing.length]);
 
   if (isLoginPage) return <>{children}</>;
+  if (!isReady) return null; // still checking localStorage — matches the server's first-paint HTML
   if (!session) return null; // redirecting
 
   return (
