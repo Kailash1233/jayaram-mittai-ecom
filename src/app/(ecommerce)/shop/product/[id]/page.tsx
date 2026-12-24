@@ -136,10 +136,15 @@ export default function ProductDetailPage() {
               {product.description || 'Authentic traditional recipe prepared with fresh ingredients.'}
             </p>
 
-            <div className="mt-5 flex items-baseline gap-1.5">
+            <div className="mt-5 flex items-baseline gap-1.5 flex-wrap">
               <span className="text-2xl font-extrabold text-[#fe0000]">₹{product.price}</span>
               {product.original_price != null && product.original_price > product.price && (
-                <span className="text-base text-gray-400 line-through">₹{product.original_price}</span>
+                <>
+                  <span className="text-base text-gray-400 line-through">₹{product.original_price}</span>
+                  <span className="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                    {Math.round((1 - product.price / product.original_price) * 100)}% OFF
+                  </span>
+                </>
               )}
               {product.unit && <span className="text-sm text-gray-500">/ {product.unit}</span>}
             </div>

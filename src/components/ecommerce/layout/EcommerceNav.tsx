@@ -11,7 +11,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { ShoppingBag, Search, Sun, Moon, Phone, X, User, LogOut, Bike, ChevronDown, Trash2 } from 'lucide-react';
+import { ShoppingBag, Search, Sun, Moon, Phone, X, User, LogOut, ChevronDown, Trash2 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 
@@ -165,18 +165,18 @@ export function EcommerceNav({
               href={SWIGGY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-full hover:bg-white/15 text-white transition-colors"
+              className="p-1.5 rounded-full hover:bg-white/15 transition-colors"
               title="Order on Swiggy"
             >
-              <Bike className="w-4 h-4" />
+              <Image src="/images/brands/swiggy.png" alt="Swiggy" width={20} height={20} className="rounded-md" />
             </a>
             <div className="relative">
               <button
                 onClick={() => setIsZomatoMenuOpen((prev) => !prev)}
-                className="flex items-center gap-0.5 p-2 rounded-full hover:bg-white/15 text-white transition-colors"
+                className="flex items-center gap-0.5 p-1.5 rounded-full hover:bg-white/15 text-white transition-colors"
                 title="Order on Zomato"
               >
-                <Bike className="w-4 h-4" />
+                <Image src="/images/brands/zomato.webp" alt="Zomato" width={20} height={20} className="rounded-full" />
                 <ChevronDown className="w-3 h-3" />
               </button>
               {isZomatoMenuOpen && (
@@ -358,17 +358,17 @@ export function EcommerceNav({
           href={SWIGGY_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition-all text-[11px] font-bold text-white"
+          className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition-all text-[11px] font-bold text-white"
         >
-          <Bike className="w-3 h-3" /> Swiggy
+          <Image src="/images/brands/swiggy.png" alt="" width={14} height={14} className="rounded-sm" /> Swiggy
         </a>
         <a
           href={ZOMATO_BRANCHES[0].url}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition-all text-[11px] font-bold text-white"
+          className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition-all text-[11px] font-bold text-white"
         >
-          <Bike className="w-3 h-3" /> Zomato
+          <Image src="/images/brands/zomato.webp" alt="" width={14} height={14} className="rounded-full" /> Zomato
         </a>
         <button
           onClick={toggleTheme}
