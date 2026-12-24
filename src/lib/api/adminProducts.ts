@@ -102,6 +102,12 @@ export async function updateAdminProductStock(
   });
 }
 
+export async function deleteAdminProduct(productId: string): Promise<{ productId: string }> {
+  return adminFetch<{ productId: string }>(`/admin/products/${encodeURIComponent(productId)}`, {
+    method: 'DELETE',
+  });
+}
+
 export async function uploadAdminProductImage(file: File): Promise<{ url: string }> {
   const form = new FormData();
   form.append('file', file);

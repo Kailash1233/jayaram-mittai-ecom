@@ -9,9 +9,10 @@
 // =============================================================================
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ImagePlus, LoaderCircle, Pencil, Plus, RefreshCw, Search, X } from 'lucide-react';
+import { AlertTriangle, ImagePlus, LoaderCircle, Pencil, Plus, RefreshCw, Search, Sparkles, Trash2, X } from 'lucide-react';
 import {
   createAdminProduct,
+  deleteAdminProduct,
   listAdminProducts,
   updateAdminProduct,
   updateAdminProductStock,
@@ -23,6 +24,9 @@ import {
 } from '@/lib/api/adminProducts';
 import type { ProductUnitType } from '@/lib/ecommerce/types';
 import { ApiError } from '@/lib/api/client';
+import { ConfirmDeleteModal, useConfirmDelete } from '@/components/admin/ConfirmDeleteModal';
+
+const SPECIAL_FESTIVAL_SLUG = 'special-combos';
 
 const STATE_STYLES: Record<StockState, string> = {
   in_stock: 'bg-emerald-50 text-emerald-700',
@@ -463,11 +467,14 @@ function CreateProductModal({
   );
 }
 
+type SectionFilter = 'all' | 'special' | string;
+
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<AdminProduct[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  const [section, setSection] = useState<SectionFilter>('all');
   const [editing, setEditing] = useState<AdminProduct | null>(null);
   const [creating, setCreating] = useState(false);
   const [creatingFestivalProduct, setCreatingFestivalProduct] = useState(false);
@@ -487,13 +494,39 @@ export default function AdminProductsPage() {
     load();
   }, []);
 
+  const del = useConfirmDelete<AdminProduct>(async (product) => {
+    await deleteAdminProduct(product.productId);
+    setProducts((prev) => prev.filter((p) => p.productId !== product.productId));
+  });
+
+  // Normal (non-festival) categories, in the order they first appear.
+  const normalCategories = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const p of products) {
+      if (p.categorySlug === SPECIAL_FESTIVAL_SLUG) continue;
+      if (!seen.has(p.categorySlug)) seen.set(p.categorySlug, p.categoryName ?? p.categorySlug);
+    }
+    return Array.from(seen, ([slug, name]) => ({ slug, name }));
+  }, [products]);
+
+  const festivalCount = useMemo(
+    () => products.filter((p) => p.categorySlug === SPECIAL_FESTIVAL_SLUG).length,
+    [products],
+  );
+
+  const bySection = useMemo(() => {
+    if (section === 'all') return products;
+    if (section === 'special') return products.filter((p) => p.categorySlug === SPECIAL_FESTIVAL_SLUG);
+    return products.filter((p) => p.categorySlug === section);
+  }, [products, section]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return products;
-    return products.filter(
+    if (!q) return bySection;
+    return bySection.filter(
       (p) => p.name.toLowerCase().includes(q) || p.productId.toLowerCase().includes(q) || p.categorySlug.toLowerCase().includes(q),
     );
-  }, [products, query]);
+  }, [bySection, query]);
 
   const replaceProduct = (updated: AdminProduct) =>
     setProducts((prev) => {
@@ -501,8 +534,13 @@ export default function AdminProductsPage() {
       return exists ? prev.map((p) => (p.productId === updated.productId ? updated : p)) : [updated, ...prev];
     });
 
+  const sectionButtonClass = (active: boolean) =>
+    `flex items-center justify-between gap-2 w-full px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
+      active ? 'bg-[#fe0000] text-white' : 'text-gray-600 hover:bg-gray-100'
+    }`;
+
   return (
-    <div className="max-w-5xl mx-auto space-y-5">
+    <div className="max-w-6xl mx-auto">
       {editing && (
         <EditProductModal product={editing} onClose={() => setEditing(null)} onSaved={replaceProduct} />
       )}
@@ -514,8 +552,18 @@ export default function AdminProductsPage() {
           onCreated={replaceProduct}
         />
       )}
+      {del.target && (
+        <ConfirmDeleteModal
+          title="Delete this product?"
+          description={`"${del.target.name}" will be permanently removed from the menu. This cannot be undone — customers will no longer be able to find or order it.`}
+          busy={del.busy}
+          error={del.error}
+          onCancel={del.cancel}
+          onConfirm={del.confirm}
+        />
+      )}
 
-      <div className="flex items-center justify-between flex-wrap gap-3">
+      <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
         <h1 className="text-xl font-extrabold text-gray-900">Products &amp; Stock</h1>
         <div className="flex items-center gap-2">
           <button onClick={load} className="flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-gray-800 px-3 py-1.5 rounded-full border border-gray-200 hover:bg-gray-50">
@@ -530,69 +578,128 @@ export default function AdminProductsPage() {
         </div>
       </div>
 
-      <div className="relative">
-        <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search by name, slug, or category…"
-          className="w-full pl-9 pr-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#fe0000]"
-        />
-      </div>
-
-      {error && (
-        <div className="p-3 bg-red-50 text-red-700 text-xs rounded-xl border border-red-200 flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span>{error}</span>
-        </div>
-      )}
-
-      {isLoading ? (
-        <div className="py-20 text-center text-sm text-gray-400">Loading products…</div>
-      ) : (
-        <div className="space-y-2.5">
-          {filtered.map((product) => (
-            <div key={product.productId} className="bg-white rounded-2xl border border-gray-200 p-4">
-              <div className="flex items-start justify-between gap-3 flex-wrap">
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <p className="font-bold text-sm text-gray-900">{product.name}</p>
-                    <StockBadge state={product.stockState} />
-                  </div>
-                  <p className="text-xs text-gray-400 mt-0.5">
-                    {product.categoryName ?? product.categorySlug} · <span className="font-mono">{product.productId}</span>
-                  </p>
-                  {product.customMessage && (
-                    <p className="text-xs text-gray-500 mt-1 italic">"{product.customMessage}"</p>
-                  )}
-                </div>
-                <div className="text-right shrink-0">
-                  <p className="font-bold text-gray-900">
-                    ₹{product.price}
-                    {product.originalPrice != null && product.originalPrice > product.price && (
-                      <span className="ml-1 text-gray-400 line-through">₹{product.originalPrice}</span>
-                    )}
-                  </p>
-                  {product.quantity != null && product.unitType && (
-                    <p className="text-xs text-gray-400">{product.quantity} {product.unitType} per item</p>
-                  )}
-                  <p className="text-xs text-gray-400">{product.stock ?? '—'} in stock</p>
-                </div>
-              </div>
-
-              <div className="mt-2.5 flex items-center gap-4">
-                <button onClick={() => setEditing(product)} className="flex items-center gap-1 text-xs font-bold text-gray-500 hover:text-gray-800">
-                  <Pencil className="w-3.5 h-3.5" /> Edit
+      <div className="flex flex-col md:flex-row gap-5 items-start">
+        {/* Sidebar — desktop */}
+        <aside className="hidden md:flex w-52 shrink-0 flex-col gap-1 bg-white border border-gray-200 rounded-2xl p-2 sticky top-4">
+          <button onClick={() => setSection('all')} className={sectionButtonClass(section === 'all')}>
+            <span>All Products</span>
+            <span className="opacity-70">{products.length}</span>
+          </button>
+          <button onClick={() => setSection('special')} className={sectionButtonClass(section === 'special')}>
+            <span className="flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" /> Special Festival
+            </span>
+            <span className="opacity-70">{festivalCount}</span>
+          </button>
+          {normalCategories.length > 0 && (
+            <div className="pt-2 mt-1 border-t border-gray-100">
+              <p className="px-3 pb-1.5 text-[10px] font-bold text-gray-400 uppercase tracking-wide">Categories</p>
+              {normalCategories.map((c) => (
+                <button key={c.slug} onClick={() => setSection(c.slug)} className={sectionButtonClass(section === c.slug)}>
+                  <span className="truncate">{c.name}</span>
+                  <span className="opacity-70 shrink-0">
+                    {products.filter((p) => p.categorySlug === c.slug).length}
+                  </span>
                 </button>
-                <StockActions product={product} onChanged={replaceProduct} />
-              </div>
+              ))}
             </div>
-          ))}
-          {filtered.length === 0 && (
-            <div className="py-20 text-center text-sm text-gray-400">No products match "{query}".</div>
+          )}
+        </aside>
+
+        <div className="flex-1 min-w-0 space-y-4">
+          {/* Sidebar — mobile (horizontal pills) */}
+          <div className="md:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <button onClick={() => setSection('all')} className={`shrink-0 ${sectionButtonClass(section === 'all')}`}>
+              All ({products.length})
+            </button>
+            <button onClick={() => setSection('special')} className={`shrink-0 ${sectionButtonClass(section === 'special')}`}>
+              <Sparkles className="w-3.5 h-3.5" /> Festival ({festivalCount})
+            </button>
+            {normalCategories.map((c) => (
+              <button key={c.slug} onClick={() => setSection(c.slug)} className={`shrink-0 ${sectionButtonClass(section === c.slug)}`}>
+                {c.name}
+              </button>
+            ))}
+          </div>
+
+          <div className="relative">
+            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search by name, slug, or category…"
+              className="w-full pl-9 pr-3 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#fe0000]"
+            />
+          </div>
+
+          {error && (
+            <div className="p-3 bg-red-50 text-red-700 text-xs rounded-xl border border-red-200 flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          {isLoading ? (
+            <div className="py-20 text-center text-sm text-gray-400">Loading products…</div>
+          ) : (
+            <div className="space-y-2.5">
+              {filtered.map((product) => (
+                <div key={product.productId} className="bg-white rounded-2xl border border-gray-200 p-4">
+                  <div className="flex items-start justify-between gap-3 flex-wrap">
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <p className="font-bold text-sm text-gray-900">{product.name}</p>
+                        <StockBadge state={product.stockState} />
+                        {product.categorySlug === SPECIAL_FESTIVAL_SLUG && section !== 'special' && (
+                          <span className="flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">
+                            <Sparkles className="w-3 h-3" /> Festival
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-gray-400 mt-0.5">
+                        {product.categoryName ?? product.categorySlug} · <span className="font-mono">{product.productId}</span>
+                      </p>
+                      {product.customMessage && (
+                        <p className="text-xs text-gray-500 mt-1 italic">"{product.customMessage}"</p>
+                      )}
+                    </div>
+                    <div className="text-right shrink-0">
+                      <p className="font-bold text-gray-900">
+                        ₹{product.price}
+                        {product.originalPrice != null && product.originalPrice > product.price && (
+                          <span className="ml-1 text-gray-400 line-through">₹{product.originalPrice}</span>
+                        )}
+                      </p>
+                      {product.quantity != null && product.unitType && (
+                        <p className="text-xs text-gray-400">{product.quantity} {product.unitType} per item</p>
+                      )}
+                      <p className="text-xs text-gray-400">{product.stock ?? '—'} in stock</p>
+                    </div>
+                  </div>
+
+                  <div className="mt-2.5 flex items-center gap-4">
+                    <button onClick={() => setEditing(product)} className="flex items-center gap-1 text-xs font-bold text-gray-500 hover:text-gray-800">
+                      <Pencil className="w-3.5 h-3.5" /> Edit
+                    </button>
+                    <StockActions product={product} onChanged={replaceProduct} />
+                    <button
+                      onClick={() => del.request(product)}
+                      className="flex items-center gap-1 text-xs font-bold text-red-500 hover:text-red-700 ml-auto"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" /> Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
+              {filtered.length === 0 && (
+                <div className="py-20 text-center text-sm text-gray-400">
+                  {query ? `No products match "${query}".` : 'Nothing in this section yet.'}
+                </div>
+              )}
+            </div>
           )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

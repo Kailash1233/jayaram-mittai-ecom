@@ -51,6 +51,11 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
 
   const availability = evaluateProductAvailability(product);
 
+  const hasDiscount = product.original_price != null && product.original_price > product.price;
+  const discountPercent = hasDiscount
+    ? Math.round((1 - product.price / (product.original_price as number)) * 100)
+    : 0;
+
   // Badge label logic
   const tagBadge =
     product.price > 500
@@ -150,10 +155,15 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
             {product.description}
           </p>
         )}
-        <div className="flex items-baseline gap-1 mt-1.5">
+        <div className="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
           <span className="text-sm font-extrabold text-gray-900 dark:text-white">₹{product.price}</span>
-          {product.original_price != null && product.original_price > product.price && (
-            <span className="text-xs text-gray-400 line-through">₹{product.original_price}</span>
+          {hasDiscount && (
+            <>
+              <span className="text-xs text-gray-400 line-through">₹{product.original_price}</span>
+              <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
+                {discountPercent}% OFF
+              </span>
+            </>
           )}
         </div>
       </Link>
