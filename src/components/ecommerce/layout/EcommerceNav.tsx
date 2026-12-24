@@ -11,7 +11,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { ShoppingBag, Search, Sun, Moon, Phone, X, User, LogOut, ChevronDown, Trash2 } from 'lucide-react';
+import { ShoppingBag, Search, Sun, Moon, Phone, X, User, LogOut, Trash2 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 
@@ -103,30 +103,79 @@ export function EcommerceNav({
           : 'bg-[#fe0000]'
       }`}
     >
-      {/* Top micro-banner (collapses when scrolled) */}
+      {/* Top utility bar (white, collapses when scrolled) — phone numbers,
+          and the delivery-partner shortcuts in their own readable spot
+          instead of squeezed into the main red row. */}
       {!isScrolled && (
-        <div className="bg-[#cc0000] text-[11px] py-1.5 px-4 text-center text-white/85 flex items-center justify-center gap-3">
-          <span className="flex items-center gap-1.5">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#4ade80] animate-pulse" />
-            Since 1978 · Chromepet &amp; Nanganallur, Chennai
-          </span>
-          <span className="hidden sm:inline text-white/40">|</span>
-          <span className="hidden sm:flex items-center gap-1">
-            <Phone className="w-3 h-3" /> +91 9445387897
-          </span>
+        <div className="bg-white text-[11px] py-1.5 px-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <a href="tel:+919445387897" className="flex items-center gap-1 font-bold text-gray-700 hover:text-[#fe0000] transition-colors shrink-0">
+              <Phone className="w-3 h-3 text-[#fe0000]" /> +91 9445387897
+            </a>
+            <a href="tel:04422654958" className="hidden sm:flex items-center gap-1 font-bold text-gray-700 hover:text-[#fe0000] transition-colors shrink-0">
+              <Phone className="w-3 h-3 text-[#fe0000]" /> 044-22654958
+            </a>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="relative">
+              <button
+                onClick={() => setIsZomatoMenuOpen((prev) => !prev)}
+                className="px-2.5 py-1 rounded-md bg-[#e23744] hover:bg-[#c92d39] text-white font-extrabold italic tracking-tight transition-colors"
+                title="Order on Zomato"
+              >
+                zomato
+              </button>
+              {isZomatoMenuOpen && (
+                <div
+                  className="absolute right-0 top-full mt-2 w-48 bg-white dark:bg-[#1e1e24] rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 overflow-hidden z-10"
+                  onMouseLeave={() => setIsZomatoMenuOpen(false)}
+                >
+                  <p className="px-4 pt-3 pb-1 text-[10px] font-bold text-gray-400 uppercase tracking-wide">Order on Zomato</p>
+                  {ZOMATO_BRANCHES.map((branch) => (
+                    <a
+                      key={branch.url}
+                      href={branch.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setIsZomatoMenuOpen(false)}
+                      className="block px-4 py-2.5 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                    >
+                      {branch.label} branch
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+            <a
+              href={SWIGGY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-0.5 rounded-md hover:opacity-80 transition-opacity"
+              title="Order on Swiggy"
+            >
+              <Image src="/images/brands/swiggy.png" alt="Swiggy" width={22} height={22} className="rounded-md" />
+            </a>
+            <a
+              href="#shop-menu"
+              className="hidden sm:inline-block px-3 py-1 rounded-full border border-[#fe0000] text-[#fe0000] font-bold hover:bg-[#fff0f0] transition-colors"
+            >
+              Order Online
+            </a>
+          </div>
         </div>
       )}
 
       {/* Utility row: logo, search, account/cart. No link clutter in here. */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-3 sm:gap-5">
-        <Link href="/shop" className="flex items-center gap-2.5 group shrink-0">
-          <div className="w-10 h-10 rounded-full bg-white p-1 shadow-sm flex items-center justify-center overflow-hidden transition-transform group-hover:scale-105">
-            <Image src="/logo.png" alt="Jayaram Mittai Logo" width={36} height={36} className="object-contain" style={{ width: '100%', height: '100%' }} priority />
-          </div>
-          <div className="hidden sm:block leading-none">
-            <span className="font-serif font-extrabold text-lg text-white tracking-tight block">Jayaram Mittai</span>
-            <span className="text-[9px] text-white/75 tracking-widest uppercase font-bold">Since 1978</span>
-          </div>
+        <Link href="/shop" className="shrink-0 flex items-center group">
+          <Image
+            src="/images/brands/logo-wordmark.webp"
+            alt="Jayaram Mittai — Since 1978"
+            width={1386}
+            height={309}
+            className="h-9 sm:h-11 w-auto object-contain object-left transition-transform group-hover:scale-105"
+            priority
+          />
         </Link>
 
         {/* Search bar — the primary action in this row, like Zepto's own header */}
@@ -159,49 +208,6 @@ export function EcommerceNav({
         <div className="flex-1 md:flex-none" />
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Order through Swiggy / Zomato (desktop only — icons, compact) */}
-          <div className="hidden lg:flex items-center gap-1.5 pr-1.5 mr-1 border-r border-white/20">
-            <a
-              href={SWIGGY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-1.5 rounded-full hover:bg-white/15 transition-colors"
-              title="Order on Swiggy"
-            >
-              <Image src="/images/brands/swiggy.png" alt="Swiggy" width={20} height={20} className="rounded-md" />
-            </a>
-            <div className="relative">
-              <button
-                onClick={() => setIsZomatoMenuOpen((prev) => !prev)}
-                className="flex items-center gap-0.5 p-1.5 rounded-full hover:bg-white/15 text-white transition-colors"
-                title="Order on Zomato"
-              >
-                <Image src="/images/brands/zomato.webp" alt="Zomato" width={20} height={20} className="rounded-full" />
-                <ChevronDown className="w-3 h-3" />
-              </button>
-              {isZomatoMenuOpen && (
-                <div
-                  className="absolute right-0 top-full mt-2 w-48 bg-white dark:bg-[#1e1e24] rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 overflow-hidden z-10"
-                  onMouseLeave={() => setIsZomatoMenuOpen(false)}
-                >
-                  <p className="px-4 pt-3 pb-1 text-[10px] font-bold text-gray-400 uppercase tracking-wide">Order on Zomato</p>
-                  {ZOMATO_BRANCHES.map((branch) => (
-                    <a
-                      key={branch.url}
-                      href={branch.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setIsZomatoMenuOpen(false)}
-                      className="block px-4 py-2.5 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
-                    >
-                      {branch.label} branch
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-
           <button
             onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
             className="md:hidden p-2 rounded-full hover:bg-white/15 text-white transition-colors"
@@ -354,22 +360,6 @@ export function EcommerceNav({
             Menu Card
           </button>
         )}
-        <a
-          href={SWIGGY_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition-all text-[11px] font-bold text-white"
-        >
-          <Image src="/images/brands/swiggy.png" alt="" width={14} height={14} className="rounded-sm" /> Swiggy
-        </a>
-        <a
-          href={ZOMATO_BRANCHES[0].url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition-all text-[11px] font-bold text-white"
-        >
-          <Image src="/images/brands/zomato.webp" alt="" width={14} height={14} className="rounded-full" /> Zomato
-        </a>
         <button
           onClick={toggleTheme}
           className="ml-auto p-1.5 rounded-full hover:bg-white/15 text-white transition-colors"

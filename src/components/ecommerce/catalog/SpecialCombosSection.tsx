@@ -55,14 +55,16 @@ function FestivalCard({ product, onAdd }: FestivalCardProps) {
             sizes="(max-width: 640px) 100vw, 40vw"
             onError={() => setImgSrc(FALLBACK_IMAGE)}
           />
-          <span className="absolute top-3 left-3 bg-[#fe0000] text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1">
-            <Sparkles className="w-3 h-3" /> Festival Special
-          </span>
-          {hasDiscount && (
-            <span className="absolute top-3 right-3 bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-md">
-              {discountPercent}% OFF
+          <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1 bg-[#fe0000] text-white text-[10px] font-extrabold h-6 px-3 rounded-full uppercase tracking-wider shadow-md leading-none">
+              <Sparkles className="w-3 h-3 shrink-0" /> Festival Special
             </span>
-          )}
+            {hasDiscount && (
+              <span className="flex items-center bg-emerald-600 text-white text-[10px] font-extrabold h-6 px-3 rounded-full shadow-md leading-none shrink-0">
+                {discountPercent}% OFF
+              </span>
+            )}
+          </div>
           {!availability.isAvailable && (
             <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-3 text-center">
               <div className="bg-white/95 dark:bg-gray-900/95 px-3 py-1.5 rounded-xl shadow-lg border border-red-200 flex items-center gap-1.5">

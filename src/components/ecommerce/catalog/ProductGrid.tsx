@@ -20,18 +20,18 @@ interface ProductGridProps {
 export function ProductGrid({ products, isLoading = false, onClearFilter, onAdd }: ProductGridProps) {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 py-6">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 py-6">
         {Array.from({ length: 8 }).map((_, idx) => (
           <div
             key={idx}
-            className="rounded-3xl bg-white dark:bg-[#1e1e24] border border-gray-100 dark:border-gray-800 p-4 space-y-3 animate-pulse"
+            className="rounded-2xl sm:rounded-3xl bg-white dark:bg-[#1e1e24] border border-gray-100 dark:border-gray-800 p-2.5 sm:p-4 space-y-2 sm:space-y-3 animate-pulse"
           >
-            <div className="w-full h-44 bg-gray-200 dark:bg-gray-700 rounded-2xl" />
-            <div className="h-5 bg-gray-200 dark:bg-gray-700 rounded-md w-3/4" />
-            <div className="h-4 bg-gray-100 dark:bg-gray-800 rounded-md w-full" />
-            <div className="flex justify-between items-center pt-2">
-              <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded-md w-16" />
-              <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded-full w-20" />
+            <div className="w-full aspect-square bg-gray-200 dark:bg-gray-700 rounded-xl sm:rounded-2xl" />
+            <div className="h-4 sm:h-5 bg-gray-200 dark:bg-gray-700 rounded-md w-3/4" />
+            <div className="h-3 sm:h-4 bg-gray-100 dark:bg-gray-800 rounded-md w-full" />
+            <div className="flex justify-between items-center pt-1 sm:pt-2">
+              <div className="h-5 sm:h-6 bg-gray-200 dark:bg-gray-700 rounded-md w-12 sm:w-16" />
+              <div className="h-7 sm:h-8 bg-gray-200 dark:bg-gray-700 rounded-full w-16 sm:w-20" />
             </div>
           </div>
         ))}
@@ -64,7 +64,7 @@ export function ProductGrid({ products, isLoading = false, onClearFilter, onAdd 
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 py-4">
+    <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 py-4">
       {products.map((product) => (
         <ProductCard key={product.id} product={product} onAdd={onAdd} />
       ))}

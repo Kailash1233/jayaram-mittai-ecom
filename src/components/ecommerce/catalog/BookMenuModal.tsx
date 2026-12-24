@@ -243,7 +243,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
           </div>
 
           <div className="relative w-full h-40 sm:h-44 rounded-xl overflow-hidden bg-gray-100 shadow-md border border-amber-200/60">
-            <Image src={special.imageUrl} alt={special.name} fill className="object-cover" />
+            <Image src={special.imageUrl} alt={special.name} fill sizes="(max-width: 640px) 100vw, 400px" className="object-cover" />
           </div>
 
           <p className="text-xs text-gray-700 dark:text-gray-300 line-clamp-3 leading-relaxed">
@@ -280,7 +280,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
               className="flex items-center justify-between gap-2 p-2 rounded-xl hover:bg-red-50/70 dark:hover:bg-red-950/30 border-b border-amber-200/40 dark:border-gray-800/40 last:border-0 transition-colors"
             >
               <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-gray-100 border border-amber-200/50">
-                <Image src={item.imageUrl} alt={item.name} fill className="object-cover" />
+                <Image src={item.imageUrl} alt={item.name} fill sizes="40px" className="object-cover" />
               </div>
               <div className="flex-1 min-w-0">
                 <h5 className="font-bold text-xs truncate text-gray-900 dark:text-gray-100">
@@ -353,7 +353,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
               className="flex items-center justify-between gap-2 p-2 rounded-xl hover:bg-red-50/70 dark:hover:bg-red-950/30 border-b border-amber-200/40 dark:border-gray-800/40 last:border-0 transition-colors"
             >
               <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-gray-100 border border-amber-200/50">
-                <Image src={item.imageUrl} alt={item.name} fill className="object-cover" />
+                <Image src={item.imageUrl} alt={item.name} fill sizes="40px" className="object-cover" />
               </div>
               <div className="flex-1 min-w-0">
                 <h5 className="font-bold text-xs truncate text-gray-900 dark:text-gray-100">
@@ -395,7 +395,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
           </div>
 
           <div className="relative w-full h-44 rounded-xl overflow-hidden bg-gray-100 shadow-md border border-amber-200/60">
-            <Image src={special.imageUrl} alt={special.name} fill className="object-cover" />
+            <Image src={special.imageUrl} alt={special.name} fill sizes="(max-width: 640px) 100vw, 400px" className="object-cover" />
           </div>
 
           <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
@@ -467,7 +467,7 @@ export function BookMenuModal({ isOpen, onClose, onItemAdded }: BookMenuModalPro
               className="flex items-center justify-between gap-3 p-2 rounded-xl hover:bg-red-50/70 dark:hover:bg-red-950/30 border-b border-amber-200/40 dark:border-gray-800/40 last:border-0 transition-colors"
             >
               <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-gray-100 border border-amber-200/50">
-                <Image src={item.imageUrl} alt={item.name} fill className="object-cover" />
+                <Image src={item.imageUrl} alt={item.name} fill sizes="48px" className="object-cover" />
               </div>
               <div className="flex-1 min-w-0">
                 <h5 className="font-bold text-xs truncate text-gray-900 dark:text-gray-100">

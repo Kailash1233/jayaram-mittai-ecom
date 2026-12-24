@@ -101,7 +101,7 @@ export function AnimatedSearchBar({
       <div
         className={`sticky top-16 z-30 transition-all duration-300 py-3 -mx-4 sm:-mx-6 px-4 sm:px-6 ${
           isScrolled
-            ? 'bg-[#f8f6f0]/90 dark:bg-[#121214]/90 backdrop-blur-md shadow-md border-b border-[#e8e4da]/80 dark:border-[#2e2e38]/80'
+            ? 'bg-[#f8f6f0]/90 dark:bg-[#121214]/90 backdrop-blur-md border-b border-[#e8e4da]/80 dark:border-[#2e2e38]/80'
             : 'bg-transparent'
         }`}
       >

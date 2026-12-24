@@ -152,6 +152,7 @@ export default function ShopPage() {
               src="/images/ecommerce/story.jpeg"
               alt="Jayaram Mittai Heritage Since 1978"
               fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
           </div>
